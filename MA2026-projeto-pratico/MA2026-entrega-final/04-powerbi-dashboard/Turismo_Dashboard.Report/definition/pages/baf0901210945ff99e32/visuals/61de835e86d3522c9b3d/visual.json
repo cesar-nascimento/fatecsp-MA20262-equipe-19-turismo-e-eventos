@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "61de835e86d3522c9b3d",
+  "position": {
+    "x": 12,
+    "y": 406,
+    "z": 3000,
+    "height": 308,
+    "width": 400,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "treemap",
+    "query": {
+      "queryState": {
+        "Group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_hospedagem"
+                    }
+                  },
+                  "Property": "tipo_acomodacao"
+                }
+              },
+              "queryRef": "dim_hospedagem.tipo_acomodacao",
+              "nativeQueryRef": "tipo_acomodacao",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Quartos Ocupados"
+                }
+              },
+              "queryRef": "_Medidas.Quartos Ocupados",
+              "nativeQueryRef": "Quartos Ocupados"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Qual o peso de cada tipo de hospedagem nos quartos ocupados?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

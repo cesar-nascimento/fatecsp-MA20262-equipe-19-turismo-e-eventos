@@ -1,0 +1,7 @@
+﻿porte_evento_dia;registros;dias_destino;quartos_ocupados;quartos_disponiveis;taxa_ocupacao_pct
+0-Sem evento;63951;57421;3864313;6547998;59.0
+1-Pequeno;18;16;994;1938;51.3
+2-Médio;64;54;4270;5469;78.1
+3-Grande;78;69;8425;9622;87.6
+4-Mega;48;44;3547;3644;97.3
+5-Não informado;3;3;394;595;66.2

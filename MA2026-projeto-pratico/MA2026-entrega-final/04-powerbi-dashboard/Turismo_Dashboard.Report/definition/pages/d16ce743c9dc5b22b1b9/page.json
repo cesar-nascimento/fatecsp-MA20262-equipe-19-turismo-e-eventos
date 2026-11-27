@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d16ce743c9dc5b22b1b9",
+  "displayName": "Eventos & Ocupação",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

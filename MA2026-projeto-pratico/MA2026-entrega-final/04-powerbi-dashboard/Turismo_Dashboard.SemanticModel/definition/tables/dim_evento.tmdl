@@ -1,0 +1,57 @@
+table dim_evento
+	lineageTag: ed700e41-829a-5a89-9758-dedc79337cfb
+
+	column evento_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2c97db7e-0a2e-566e-87bb-0e9e52137fbe
+		summarizeBy: none
+		sourceColumn: evento_sk
+
+		annotation SummarizationSetBy = User
+
+	column evento
+		dataType: string
+		lineageTag: cd5bb778-6fda-56bd-b265-8406239564cc
+		summarizeBy: none
+		sourceColumn: evento
+
+		annotation SummarizationSetBy = User
+
+	column porte
+		dataType: string
+		lineageTag: 5c5d35e2-5414-5455-85bf-86f361af0250
+		summarizeBy: none
+		sourceColumn: porte
+		sortByColumn: ordem_porte
+
+		annotation SummarizationSetBy = User
+
+	column ordem_porte
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0da1c4e0-4b42-53c2-b855-fc5ce234a383
+		summarizeBy: none
+		sourceColumn: ordem_porte
+
+		annotation SummarizationSetBy = User
+
+	partition dim_evento = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query(pConexaoODBC,
+				        "SELECT evento_sk, evento, porte, ordem_porte
+				         FROM dim_evento"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {
+				        {"evento_sk", Int64.Type},
+				        {"evento", type text},
+				        {"porte", type text},
+				        {"ordem_porte", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

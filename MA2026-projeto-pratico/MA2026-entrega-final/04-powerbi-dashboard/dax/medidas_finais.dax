@@ -1,0 +1,172 @@
+// =============================================================
+// medidas_finais.dax -- Dashboard Power BI -- Turismo e Eventos (Equipe 19)
+// ILP590 -- Fatec São Paulo. Origem: medidas da Etapa 3 (03-powerpivot/dax),
+// com fOcupacao -> fato_ocupacao, fEventos -> fato_evento, fAvaliacoes -> fato_avaliacao,
+// dDestino -> dim_destino, dHospedagem -> dim_hospedagem, dEvento -> dim_evento,
+// dCalendario -> dim_tempo (views do banco turismo.db).
+// Colar na Exibição de Consulta DAX: o EVALUATE do fim mostra os KPIs da base e
+// o Power BI oferece gravar as medidas em _Medidas. Formatos e pastas: ver README.
+// =============================================================
+DEFINE
+
+    // ---------- 01 Ocupação ----------
+    MEASURE '_Medidas'[Quartos Disponíveis] = SUM ( fato_ocupacao[quartos_disponiveis] )
+    MEASURE '_Medidas'[Quartos Ocupados] = SUM ( fato_ocupacao[quartos_ocupados] )
+    MEASURE '_Medidas'[Taxa de Ocupação %] = DIVIDE ( [Quartos Ocupados], [Quartos Disponíveis] )
+    MEASURE '_Medidas'[Hóspedes em Check-in] = SUM ( fato_ocupacao[hospedes_checkin] )
+    MEASURE '_Medidas'[Check-ins por Quarto] =
+        DIVIDE (
+            [Hóspedes em Check-in],
+            CALCULATE ( [Quartos Ocupados], NOT ISBLANK ( fato_ocupacao[hospedes_checkin] ) )
+        )
+    MEASURE '_Medidas'[Registros de Ocupação] = COUNTROWS ( fato_ocupacao )
+    MEASURE '_Medidas'[Hospedagens Ativas] = DISTINCTCOUNT ( fato_ocupacao[hospedagem_sk] )
+
+    // ---------- 02 Avaliações ----------
+    MEASURE '_Medidas'[Qtd Avaliações] = COUNTROWS ( fato_avaliacao )
+    MEASURE '_Medidas'[Nota Média] = AVERAGE ( fato_avaliacao[nota] )
+    MEASURE '_Medidas'[Nota Média Válida] = CALCULATE ( AVERAGE ( fato_avaliacao[nota] ), fato_avaliacao[nota] > 0 )
+    MEASURE '_Medidas'[Notas Zero] = CALCULATE ( COUNTROWS ( fato_avaliacao ), fato_avaliacao[nota] = 0 ) + 0
+
+    // ---------- 03 Referência histórica ----------
+    MEASURE '_Medidas'[Taxa Histórica] = CALCULATE ( [Taxa de Ocupação %], REMOVEFILTERS ( dim_tempo ) )
+    MEASURE '_Medidas'[Índice vs Histórico] = DIVIDE ( [Taxa de Ocupação %], [Taxa Histórica] )
+    MEASURE '_Medidas'[Cor Índice] =
+        VAR i = [Índice vs Histórico]
+        RETURN
+            SWITCH (
+                TRUE (),
+                ISBLANK ( i ), "#BDBDBD",
+                i >= 1,        "#2E7D32",
+                i >= 0.9,      "#F9A825",
+                               "#B20000"
+            )
+    MEASURE '_Medidas'[Pares Abaixo de 90%] =
+        COUNTROWS (
+            FILTER (
+                SUMMARIZE ( fato_ocupacao, dim_destino[cidade_uf], dim_tempo[ano_mes] ),
+                [Índice vs Histórico] < 0.9
+            )
+        ) + 0
+
+    // ---------- 04 Tempo ----------
+    MEASURE '_Medidas'[Taxa Ano Anterior] = CALCULATE ( [Taxa de Ocupação %], SAMEPERIODLASTYEAR ( dim_tempo[data] ) )
+    MEASURE '_Medidas'[Var. vs Ano Anterior (p.p.)] =
+        VAR Atual = [Taxa de Ocupação %]
+        VAR Anterior = [Taxa Ano Anterior]
+        RETURN
+            IF ( NOT ISBLANK ( Atual ) && NOT ISBLANK ( Anterior ), ( Atual - Anterior ) * 100 )
+    MEASURE '_Medidas'[Ocupados Mês Anterior] = CALCULATE ( [Quartos Ocupados], DATEADD ( dim_tempo[data], -1, MONTH ) )
+    MEASURE '_Medidas'[Cresc. Ocupados MoM %] =
+        VAR Atual = [Quartos Ocupados]
+        VAR Anterior = [Ocupados Mês Anterior]
+        RETURN
+            IF ( NOT ISBLANK ( Atual ), DIVIDE ( Atual - Anterior, Anterior ) )
+    MEASURE '_Medidas'[Ocupados Acumulado Ano] = TOTALYTD ( [Quartos Ocupados], dim_tempo[data] )
+
+    // ---------- 05 Destinos e hospedagens ----------
+    MEASURE '_Medidas'[Participação % Ocupados] =
+        DIVIDE (
+            [Quartos Ocupados],
+            CALCULATE ( [Quartos Ocupados], ALLSELECTED ( dim_destino ), ALLSELECTED ( dim_hospedagem ) )
+        )
+    MEASURE '_Medidas'[Ranking Destino] =
+        IF (
+            ISINSCOPE ( dim_destino[cidade_uf] ),
+            RANKX ( ALLSELECTED ( dim_destino[cidade_uf] ), [Quartos Ocupados], , DESC, DENSE )
+        )
+    MEASURE '_Medidas'[Ocupados Top 10] = IF ( ISINSCOPE ( dim_destino[cidade_uf] ) && [Ranking Destino] <= 10, [Quartos Ocupados] )
+    MEASURE '_Medidas'[Cor Região] =
+        SWITCH (
+            SELECTEDVALUE ( dim_destino[regiao] ),
+            "Norte",        "#6E8B3D",
+            "Nordeste",     "#C8962E",
+            "Centro-Oeste", "#5B3A29",
+            "Sudeste",      "#B20000",
+            "Sul",          "#2F6DB5",
+                            "#7F7F7F"
+        )
+    MEASURE '_Medidas'[Latitude Média] = AVERAGE ( dim_destino[latitude] )
+    MEASURE '_Medidas'[Longitude Média] = AVERAGE ( dim_destino[longitude] )
+
+    // ---------- 06 Eventos ----------
+    MEASURE '_Medidas'[Público Total] = SUM ( fato_evento[publico] )
+    MEASURE '_Medidas'[Realizações de Eventos] = COUNTROWS ( fato_evento )
+    MEASURE '_Medidas'[Eventos Distintos] = DISTINCTCOUNT ( fato_evento[evento_sk] )
+    MEASURE '_Medidas'[Público Médio por Realização] = DIVIDE ( [Público Total], [Realizações de Eventos] )
+    MEASURE '_Medidas'[Taxa c/ Evento %] = CALCULATE ( [Taxa de Ocupação %], fato_ocupacao[situacao_evento] = "Com evento" )
+    MEASURE '_Medidas'[Taxa s/ Evento %] = CALCULATE ( [Taxa de Ocupação %], fato_ocupacao[situacao_evento] = "Sem evento" )
+    MEASURE '_Medidas'[Ganho por Evento (p.p.)] =
+        VAR ComEvento = [Taxa c/ Evento %]
+        VAR SemEvento = [Taxa s/ Evento %]
+        RETURN
+            IF ( NOT ISBLANK ( ComEvento ) && NOT ISBLANK ( SemEvento ), ( ComEvento - SemEvento ) * 100 )
+    MEASURE '_Medidas'[Taxa nos Dias do Evento] =
+        VAR Pares =
+            SUMMARIZE ( fato_evento, fato_evento[destino_sk], fato_evento[data] )
+        RETURN
+            CALCULATE (
+                [Taxa de Ocupação %],
+                TREATAS ( Pares, fato_ocupacao[destino_sk], fato_ocupacao[data] )
+            )
+
+    // ---------- 07 Rótulos ----------
+    MEASURE '_Medidas'[Título Executiva] =
+        "Como está a ocupação? – "
+            & SELECTEDVALUE ( dim_destino[regiao], "todas as regiões" )
+    MEASURE '_Medidas'[Título Destino] = "Destino: " & SELECTEDVALUE ( dim_destino[cidade_uf], "vários destinos" )
+    MEASURE '_Medidas'[Período Selecionado] =
+        VAR Ini = CALCULATE ( MIN ( fato_ocupacao[data] ) )
+        VAR Fim = CALCULATE ( MAX ( fato_ocupacao[data] ) )
+        RETURN
+            IF (
+                ISBLANK ( Ini ),
+                "Sem registros no período",
+                "Registros de " & FORMAT ( Ini, "dd/MM/yyyy" ) & " a " & FORMAT ( Fim, "dd/MM/yyyy" )
+            )
+
+    // ---------- 99 Conferência ----------
+    MEASURE '_Medidas'[Conf Linhas fato_ocupacao] = COUNTROWS ( fato_ocupacao )
+    MEASURE '_Medidas'[Conf Linhas fato_evento] = COUNTROWS ( fato_evento )
+    MEASURE '_Medidas'[Conf Linhas fato_avaliacao] = COUNTROWS ( fato_avaliacao )
+    MEASURE '_Medidas'[Conf Ocupação sem Destino] = COUNTROWS ( FILTER ( fato_ocupacao, ISBLANK ( RELATED ( dim_destino[cidade] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Ocupação sem Hospedagem] = COUNTROWS ( FILTER ( fato_ocupacao, ISBLANK ( RELATED ( dim_hospedagem[hospedagem] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Ocupação sem Data] = COUNTROWS ( FILTER ( fato_ocupacao, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Eventos sem Evento] = COUNTROWS ( FILTER ( fato_evento, ISBLANK ( RELATED ( dim_evento[evento] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Eventos sem Destino] = COUNTROWS ( FILTER ( fato_evento, ISBLANK ( RELATED ( dim_destino[cidade] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Eventos sem Data] = COUNTROWS ( FILTER ( fato_evento, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Avaliações sem Hospedagem] = COUNTROWS ( FILTER ( fato_avaliacao, ISBLANK ( RELATED ( dim_hospedagem[hospedagem] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Avaliações sem Destino] = COUNTROWS ( FILTER ( fato_avaliacao, ISBLANK ( RELATED ( dim_destino[cidade] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf Avaliações sem Data] = COUNTROWS ( FILTER ( fato_avaliacao, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0
+    MEASURE '_Medidas'[Conf PK Duplicada] =
+        ( COUNTROWS ( dim_destino ) - DISTINCTCOUNT ( dim_destino[destino_sk] ) )
+        + ( COUNTROWS ( dim_hospedagem ) - DISTINCTCOUNT ( dim_hospedagem[hospedagem_sk] ) )
+        + ( COUNTROWS ( dim_evento ) - DISTINCTCOUNT ( dim_evento[evento_sk] ) )
+        + ( COUNTROWS ( dim_tempo ) - DISTINCTCOUNT ( dim_tempo[data] ) )
+    MEASURE '_Medidas'[Conf Notas Fora da Escala] = COUNTROWS ( FILTER ( fato_avaliacao, fato_avaliacao[nota] < 0 || fato_avaliacao[nota] > 5 ) ) + 0
+    MEASURE '_Medidas'[Conf Taxas Fora de 0 a 1] =
+        COUNTROWS (
+            FILTER ( fato_ocupacao, fato_ocupacao[taxa_ocupacao] < 0 || fato_ocupacao[taxa_ocupacao] > 1 )
+        ) + 0
+    MEASURE '_Medidas'[Conf Coordenadas Fora do Brasil] =
+        COUNTROWS (
+            FILTER (
+                dim_destino,
+                NOT ISBLANK ( dim_destino[latitude] )
+                    && NOT ISBLANK ( dim_destino[longitude] )
+                    && ( dim_destino[latitude] < -34 || dim_destino[latitude] > 6
+                         || dim_destino[longitude] < -74 || dim_destino[longitude] > -28 )
+            )
+        ) + 0
+    MEASURE '_Medidas'[Conf Dif Evento] = ROUND ( [Taxa nos Dias do Evento] - [Taxa c/ Evento %], 6 ) + 0
+
+// Teste rápido: KPIs da base (devem bater com K5 de 02-bancodedados-sql/evidencias)
+EVALUATE
+ROW (
+    "Taxa de Ocupacao", [Taxa de Ocupação %],
+    "Checkins por Quarto", [Check-ins por Quarto],
+    "Nota Media Valida", [Nota Média Válida],
+    "Taxa c/ Evento", [Taxa c/ Evento %],
+    "Taxa s/ Evento", [Taxa s/ Evento %],
+    "Ganho p.p.", [Ganho por Evento (p.p.)]
+)

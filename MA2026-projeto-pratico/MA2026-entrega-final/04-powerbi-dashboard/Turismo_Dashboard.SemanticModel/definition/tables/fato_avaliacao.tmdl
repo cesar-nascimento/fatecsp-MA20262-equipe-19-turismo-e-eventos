@@ -1,0 +1,73 @@
+table fato_avaliacao
+	lineageTag: fb4eaa3b-e450-5af5-86d0-658dcc34c662
+
+	column id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09c38422-5d86-5287-b3ea-0c63ca3b4b0c
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: acc47361-7680-5c2d-9195-50e298ab4bd5
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column destino_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc0d5641-e9c2-519f-9b00-7c0f933bdfbb
+		summarizeBy: none
+		sourceColumn: destino_sk
+
+		annotation SummarizationSetBy = User
+
+	column hospedagem_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f58f90fd-43cd-50a1-a929-84fc503886a1
+		summarizeBy: none
+		sourceColumn: hospedagem_sk
+
+		annotation SummarizationSetBy = User
+
+	column nota
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 80612a7b-12ec-5349-9266-e78fca261086
+		summarizeBy: none
+		sourceColumn: nota
+
+		annotation SummarizationSetBy = User
+
+	partition fato_avaliacao = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query(pConexaoODBC,
+				        "SELECT id, data, destino_sk, hospedagem_sk, nota
+				         FROM fato_avaliacao"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {
+				        {"id", Int64.Type},
+				        {"data", type date},
+				        {"destino_sk", Int64.Type},
+				        {"hospedagem_sk", Int64.Type},
+				        {"nota", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

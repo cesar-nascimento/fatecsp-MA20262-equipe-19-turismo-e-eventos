@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1cc2761c3f1a5f57b900",
+  "position": {
+    "x": 12,
+    "y": 62,
+    "z": 1000,
+    "height": 100,
+    "width": 1256,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa de Ocupação %"
+                }
+              },
+              "queryRef": "_Medidas.Taxa de Ocupação %",
+              "nativeQueryRef": "Taxa de Ocupação %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Quartos Ocupados"
+                }
+              },
+              "queryRef": "_Medidas.Quartos Ocupados",
+              "nativeQueryRef": "Quartos Ocupados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Hóspedes em Check-in"
+                }
+              },
+              "queryRef": "_Medidas.Hóspedes em Check-in",
+              "nativeQueryRef": "Hóspedes em Check-in"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nota Média Válida"
+                }
+              },
+              "queryRef": "_Medidas.Nota Média Válida",
+              "nativeQueryRef": "Nota Média Válida"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Público Total"
+                }
+              },
+              "queryRef": "_Medidas.Público Total",
+              "nativeQueryRef": "Público Total"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Executiva"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

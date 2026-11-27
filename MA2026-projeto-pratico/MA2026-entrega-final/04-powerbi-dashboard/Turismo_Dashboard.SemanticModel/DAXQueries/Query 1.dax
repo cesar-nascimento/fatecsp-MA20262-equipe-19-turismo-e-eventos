@@ -1,0 +1,80 @@
+// V-C6
+EVALUATE
+VAR Hosp =
+    FILTER (
+        ADDCOLUMNS (
+            VALUES ( dim_hospedagem[hospedagem_sk] ),
+            "@nota", [Nota Média Válida],
+            "@ocup", [Quartos Ocupados],
+            "@disp", [Quartos Disponíveis]
+        ),
+        NOT ISBLANK ( [@nota] ) && NOT ISBLANK ( [@disp] )
+    )
+VAR ComFaixa =
+    ADDCOLUMNS (
+        Hosp,
+        "@faixa",
+            SWITCH (
+                TRUE (),
+                [@nota] >= 4.5, "1-Excelente (4,5 a 5,0)",
+                [@nota] >= 4.0, "2-Boa (4,0 a 4,49)",
+                [@nota] >= 3.5, "3-Regular (3,5 a 3,99)",
+                "4-Baixa (< 3,5)"
+            )
+    )
+VAR Grupos =
+    GROUPBY (
+        ComFaixa,
+        [@faixa],
+        "@hospedagens", COUNTX ( CURRENTGROUP (), 1 ),
+        "@soma_nota", SUMX ( CURRENTGROUP (), [@nota] ),
+        "@ocupados", SUMX ( CURRENTGROUP (), [@ocup] ),
+        "@disponiveis", SUMX ( CURRENTGROUP (), [@disp] )
+    )
+RETURN
+    SELECTCOLUMNS (
+        Grupos,
+        "faixa", [@faixa],
+        "hospedagens", [@hospedagens],
+        "nota_media", ROUND ( DIVIDE ( [@soma_nota], [@hospedagens] ), 2 ),
+        "taxa_ocupacao_pct", ROUND ( 100 * DIVIDE ( [@ocupados], [@disponiveis] ), 1 )
+    )
+ORDER BY [faixa]
+
+// V-K4b
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_tempo[mes], dim_tempo[nome_mes],
+    TREATAS ( { 2025 }, dim_tempo[ano] ),
+    "quartos_disponiveis", [Quartos Disponíveis],
+    "quartos_ocupados", [Quartos Ocupados],
+    "publico_eventos", [Público Total]
+)
+ORDER BY dim_tempo[mes]
+
+// V-C1
+EVALUATE
+TOPN (
+    10,
+    SUMMARIZECOLUMNS (
+        dim_destino[cidade_uf], dim_destino[regiao],
+        "hospedagens", [Hospedagens Ativas],
+        "quartos_ocupados", [Quartos Ocupados],
+        "quartos_disponiveis", [Quartos Disponíveis],
+        "taxa_ocupacao_pct", ROUND ( 100 * [Taxa de Ocupação %], 1 )
+    ),
+    [quartos_ocupados], DESC,
+    dim_destino[cidade_uf], ASC
+)
+ORDER BY [quartos_ocupados] DESC, dim_destino[cidade_uf]
+
+// V-C4
+EVALUATE
+SUMMARIZECOLUMNS (
+    fato_ocupacao[ordem_porte_dia], fato_ocupacao[porte_evento_dia],
+    "registros", [Registros de Ocupação],
+    "quartos_ocupados", [Quartos Ocupados],
+    "quartos_disponiveis", [Quartos Disponíveis],
+    "taxa_ocupacao_pct", ROUND ( 100 * [Taxa de Ocupação %], 1 )
+)
+ORDER BY fato_ocupacao[ordem_porte_dia]

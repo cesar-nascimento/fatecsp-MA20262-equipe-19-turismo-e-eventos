@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "288f33d4d70359c3abe7",
+  "position": {
+    "x": 424,
+    "y": 406,
+    "z": 4000,
+    "height": 308,
+    "width": 604,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_hospedagem"
+                    }
+                  },
+                  "Property": "hospedagem"
+                }
+              },
+              "queryRef": "dim_hospedagem.hospedagem",
+              "nativeQueryRef": "hospedagem",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_hospedagem"
+                    }
+                  },
+                  "Property": "tipo_acomodacao"
+                }
+              },
+              "queryRef": "dim_hospedagem.tipo_acomodacao",
+              "nativeQueryRef": "tipo_acomodacao",
+              "active": true
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Quartos Ocupados"
+                }
+              },
+              "queryRef": "_Medidas.Quartos Ocupados",
+              "nativeQueryRef": "Quartos Ocupados"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nota Média Válida"
+                }
+              },
+              "queryRef": "_Medidas.Nota Média Válida",
+              "nativeQueryRef": "Nota Média Válida",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa de Ocupação %"
+                }
+              },
+              "queryRef": "_Medidas.Taxa de Ocupação %",
+              "nativeQueryRef": "Taxa de Ocupação %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hospedagens mais bem avaliadas ficam mais ocupadas?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

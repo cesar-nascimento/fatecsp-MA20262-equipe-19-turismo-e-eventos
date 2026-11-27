@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ee9f158ea9825cbcb726",
+  "position": {
+    "x": 12,
+    "y": 608,
+    "z": 3000,
+    "height": 100,
+    "width": 1256,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Referência do banco (K4): 2024 – 3.278.971 quartos disponíveis e 1.932.456 ocupados; 2025 – 3.290.295 e 1.949.487. Linhas: 64.162 ocupação, 546 eventos, 10.205 avaliações. Nas demais medidas Conf, 0 = nenhuma divergência.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

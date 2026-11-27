@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Turismo_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4eea5a79-4c7b-49ba-b5b3-1d924541dc8c"
+  }
+}

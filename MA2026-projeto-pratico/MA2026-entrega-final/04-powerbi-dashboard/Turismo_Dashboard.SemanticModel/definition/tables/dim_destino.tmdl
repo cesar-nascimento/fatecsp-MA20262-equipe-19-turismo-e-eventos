@@ -1,0 +1,106 @@
+table dim_destino
+	lineageTag: c24f160b-7080-5c3c-bbd9-4329097a76bd
+
+	column destino_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c4e08818-b508-5729-bf6f-7d7206f1834c
+		summarizeBy: none
+		sourceColumn: destino_sk
+
+		annotation SummarizationSetBy = User
+
+	column destino
+		dataType: string
+		lineageTag: c615fe41-f1ec-503a-abab-2631e15539e6
+		summarizeBy: none
+		sourceColumn: destino
+
+		annotation SummarizationSetBy = User
+
+	column cidade_uf
+		dataType: string
+		lineageTag: 798f233e-1460-5fb3-95c4-ab176d283684
+		summarizeBy: none
+		sourceColumn: cidade_uf
+
+		annotation SummarizationSetBy = User
+
+	column bairro
+		dataType: string
+		lineageTag: 1178a7c1-8ae8-547c-9260-d87dfce76c13
+		summarizeBy: none
+		sourceColumn: bairro
+
+		annotation SummarizationSetBy = User
+
+	column cidade
+		dataType: string
+		lineageTag: ce0fae71-839c-5070-8dcf-125bf377a417
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = User
+
+	column uf
+		dataType: string
+		lineageTag: 1fd57d32-0976-5d74-a93e-4c30d6c442f7
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = User
+
+	column regiao
+		dataType: string
+		lineageTag: c1ea84e3-3b0c-5ae6-ac17-435dc047d54f
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = User
+
+	column latitude
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 09471488-545c-5a5b-b556-d7aa1f3086b2
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = User
+
+	column longitude
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 1d337d8c-1413-546f-a694-f2cf68befa3a
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = User
+
+	partition dim_destino = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query(pConexaoODBC,
+				        "SELECT destino_sk, destino, cidade_uf, bairro, cidade, uf, regiao,
+				                latitude, longitude
+				         FROM dim_destino"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {
+				        {"destino_sk", Int64.Type},
+				        {"destino", type text},
+				        {"cidade_uf", type text},
+				        {"bairro", type text},
+				        {"cidade", type text},
+				        {"uf", type text},
+				        {"regiao", type text},
+				        {"latitude", type number},
+				        {"longitude", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

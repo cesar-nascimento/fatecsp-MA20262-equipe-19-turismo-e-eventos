@@ -1,0 +1,179 @@
+table dim_tempo
+	lineageTag: cfff60e8-eef6-55fa-9fb5-d6124aeda6d1
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 312e4793-6605-5cfe-b76d-d7fa35d09a20
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 25a4a754-ecad-5eaa-bf10-8d56c524584a
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = User
+
+	column trimestre
+		dataType: string
+		lineageTag: baadcc76-312a-5d07-a5d2-d46b80cf761a
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = User
+
+	column mes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 26a16144-f407-5ea3-ab2b-742f3ebcf01f
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	column nome_mes
+		dataType: string
+		lineageTag: 733f244c-0156-5f03-8580-23658da31e32
+		summarizeBy: none
+		sourceColumn: nome_mes
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	column ano_mes
+		dataType: string
+		lineageTag: 2b7708d2-9717-5a13-a977-8a8672e9c640
+		summarizeBy: none
+		sourceColumn: ano_mes
+
+		annotation SummarizationSetBy = User
+
+	column mes_inicio
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 3760be3a-fdc0-5dc4-a1a7-62e81e995f3d
+		summarizeBy: none
+		sourceColumn: mes_inicio
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 57b2b346-3025-5d05-b1a9-1161f5ab7d05
+		summarizeBy: none
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = User
+
+	column dia_semana
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a8586116-73de-5974-b59a-02208a93bd3f
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = User
+
+	column nome_dia
+		dataType: string
+		lineageTag: 4a863049-cddb-5827-8c45-e025cb7224bf
+		summarizeBy: none
+		sourceColumn: nome_dia
+		sortByColumn: dia_semana
+
+		annotation SummarizationSetBy = User
+
+	column fim_de_semana
+		dataType: string
+		lineageTag: 3638e996-90fb-50d9-84cc-9776fea1c292
+		summarizeBy: none
+		sourceColumn: fim_de_semana
+
+		annotation SummarizationSetBy = User
+
+	column feriado
+		dataType: string
+		lineageTag: 4cf91d05-b837-54ae-8b5d-ca0d687b1825
+		summarizeBy: none
+		sourceColumn: feriado
+
+		annotation SummarizationSetBy = User
+
+	column estacao
+		dataType: string
+		lineageTag: 79d5ccfc-6970-5ad8-bf7b-ca660419c493
+		summarizeBy: none
+		sourceColumn: estacao
+
+		annotation SummarizationSetBy = User
+
+	column tipo_dia
+		dataType: string
+		lineageTag: 40bab453-dc5e-5a00-9544-8b099f789422
+		summarizeBy: none
+		sourceColumn: tipo_dia
+
+		annotation SummarizationSetBy = User
+
+	hierarchy Calendário
+		lineageTag: 635d7620-efbf-5280-87ef-948b72092c36
+
+		level ano
+			lineageTag: 2a41d63d-8059-5e9c-835c-7d740123a859
+			column: ano
+
+		level trimestre
+			lineageTag: c868a9b6-3c48-54a0-aeca-2336abccdb22
+			column: trimestre
+
+		level nome_mes
+			lineageTag: 66c85118-34c4-5d23-ba86-43601191c9a6
+			column: nome_mes
+
+		level data
+			lineageTag: a322d054-ad0f-5a35-9b63-7d5a1ea7bdfe
+			column: data
+
+	partition dim_tempo = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query(pConexaoODBC,
+				        "SELECT data, ano, trimestre, mes, nome_mes, ano_mes, mes_inicio, dia,
+				                dia_semana, nome_dia, fim_de_semana, feriado, estacao, tipo_dia
+				         FROM dim_tempo"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {
+				        {"data", type date},
+				        {"ano", Int64.Type},
+				        {"trimestre", type text},
+				        {"mes", Int64.Type},
+				        {"nome_mes", type text},
+				        {"ano_mes", type text},
+				        {"mes_inicio", type date},
+				        {"dia", Int64.Type},
+				        {"dia_semana", Int64.Type},
+				        {"nome_dia", type text},
+				        {"fim_de_semana", type text},
+				        {"feriado", type text},
+				        {"estacao", type text},
+				        {"tipo_dia", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

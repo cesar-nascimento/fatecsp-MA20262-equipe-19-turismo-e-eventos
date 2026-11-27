@@ -1,0 +1,251 @@
+﻿destino_sk,bairro,cidade,estado,regiao_geografica,latitude,longitude
+1,Centro,Rio Branco,AC,Norte,-9.9747,-67.81
+2,Zona Sul,Rio Branco,AC,Norte,-9.979223,-67.804176
+3,Zona Norte,Rio Branco,AC,Norte,-9.953528,-67.829324
+4,Ponta Verde,Maceió,AL,Nordeste,-9.662,-35.702
+5,Pajuçara,Maceió,AL,Nordeste,-9.668,-35.71
+6,Jatiúca,Maceió,AL,Nordeste,-9.654,-35.7
+7,Centro,Macapá,AP,Norte,0.0349,-51.0664
+8,Zona Sul,Macapá,AP,Norte,-0.00419,-51.059823
+9,Zona Norte,Macapá,AP,Norte,0.010532,-51.095017
+10,Centro,Manaus,AM,Norte,-3.119,-60.0217
+11,Zona Sul,Manaus,AM,Norte,-3.145213,
+12,Zona Norte,Manaus,AM,Norte,-3.1005,-60.040951
+13,Pelourinho,Salvador,BA,Nordeste,-12.9714,-38.5107
+14,Barra,Salvador,BA,Nordeste,-13.01,-38.533
+15,Rio Vermelho,Salvador,BA,Nordeste,-13.0105,-38.493
+16,Itapuã,Salvador,BA,Nordeste,-12.95,-38.36
+17,Meireles,Fortaleza,CE,Nordeste,-3.727,-38.498
+18,Praia de Iracema,Fortaleza,CE,Nordeste,-3.719,-38.516
+19,Praia do Futuro,Fortaleza,CE,Nordeste,-3.748,-38.463
+20,Asa Sul,Brasília,DF,Centro-Oeste,-15.824,-47.907
+21,Asa Norte,Brasília,DF,Centro-Oeste,-15.763,-47.88
+22,Lago Sul,Brasília,DF,Centro-Oeste,-15.835,-47.87
+23,Centro,Vitória,ES,Sudeste,-20.3155,-40.3128
+24,Zona Sul,Vitória,ES,Sudeste,-20.282884,-40.341881
+25,Zona Norte,Vitória,ES,Sudeste,-20.305218,-40.29349
+26,Centro,Goiânia,GO,Centro-Oeste,-16.6869,-49.2648
+27,Zona Sul,Goiânia,GO,Centro-Oeste,-16.714854,-49.22906
+28,Zona Norte,Goiânia,GO,Centro-Oeste,-16.708563,-49.244684
+29,Centro,São Luís,MA,Nordeste,-2.5307,-44.3068
+30,Zona Sul,São Luís,MA,Nordeste,-2.50733,-44.3406
+31,Zona Norte,São Luís,MA,Nordeste,-2.529902,-44.327556
+32,Centro,Cuiabá,MT,Centro-Oeste,-15.6014,-56.0979
+33,,Cuiabá,MT,Centro-Oeste,-15.607895,-56.073935
+34,Zona Norte,Cuiabá,MT,Centro-Oeste,-15.577318,-56.083871
+35,Centro,Campo Grande,MS,Centro-Oeste,-20.4697,-54.6201
+36,Zona Sul,Campo Grande,MS,Centro-Oeste,-20.462629,-54.641843
+37,Zona Norte,Campo Grande,MS,Centro-Oeste,-20.438802,-54.631859
+38,Savassi,Belo Horizonte,MG,Sudeste,-19.939,-43.933
+39,Pampulha,Belo Horizonte,MG,Sudeste,-19.851,-43.968
+40,Centro,Belo Horizonte,MG,Sudeste,-19.919,-43.938
+41,Centro,Belém,PA,Norte,-1.4558,-48.5044
+42,Zona Sul,Belém,PA,Norte,-1.438665,-48.503083
+43,Zona Norte,Belém,PA,Norte,,-48.506358
+44,Tambaú,João Pessoa,PB,Nordeste,-7.118,-34.824
+45,Manaíra,João Pessoa,PB,Nordeste,-7.1,-34.83
+46,Cabo Branco,João Pessoa,PB,Nordeste,-7.145,-34.8
+47,Batel,Curitiba,PR,Sul,-25.441,-49.28
+48,Centro,Curitiba,PR,Sul,-25.43,-49.27
+49,Água Verde,Curitiba,PR,Sul,-25.455,-49.28
+50,Boa Viagem,Recife,PE,Nordeste,-8.13,-34.901
+51,Recife Antigo,Recife,PE,Nordeste,-8.063,-34.871
+52,Pina,Recife,PE,Nordeste,-8.09,-34.88
+53,Centro,Teresina,PI,Nordeste,,-42.8019
+54,Zona Sul,Teresina,PI,Nordeste,-5.108411,-42.836568
+55,Zona Norte,Teresina,PI,Nordeste,,
+56,Copacabana,Rio de Janeiro,RJ,Sudeste,-22.9711,-43.1863
+57,Ipanema,Rio de Janeiro,RJ,Sudeste,-22.9838,-43.2096
+58,Barra da Tijuca,Rio de Janeiro,RJ,Sudeste,-23.0004,-43.3659
+59,Santa Teresa,Rio de Janeiro,RJ,Sudeste,-22.9227,-43.188
+60,Centro,Rio de Janeiro,RJ,Sudeste,-22.9068,-43.1729
+61,Ponta Negra,Natal,RN,Nordeste,-5.873,-35.18
+62,Centro,Natal,RN,Nordeste,-5.7945,-35.211
+63,Petrópolis,Natal,RN,Nordeste,-5.79,-35.199
+64,Moinhos de Vento,Porto Alegre,RS,Sul,-30.027,-51.2
+65,Centro Histórico,Porto Alegre,RS,Sul,-30.03,-51.23
+66,Cidade Baixa,Porto Alegre,RS,Sul,-30.042,-51.221
+67,Centro,Porto Velho,RO,Norte,-8.7612,-63.9004
+68,Zona Sul,Porto Velho,RO,Norte,-8.760623,-63.891041
+69,Zona Norte,Porto Velho,RO,Norte,-8.751582,-63.907016
+70,Centro,Boa Vista,RR,Norte,-2.8235,-60.6758
+71,Zona Sul,Boa Vista,RR,Norte,2.80998,-60.653483
+72,Zona Norte,Boa Vista,RR,Norte,2.860355,-60.638727
+73,Jurerê Internacional,Florianópolis,SC,Sul,-27.44,
+74,Lagoa da Conceição,Florianópolis,SC,Sul,-27.603,-48.465
+75,Canasvieiras,Florianópolis,SC,Sul,,-48.457
+76,,Florianópolis,SC,Sul,-27.5954,-48.548
+77,Campeche,Florianópolis,SC,Sul,,
+78,Jardins,São Paulo,SP,Sudeste,-23.5668,-46.6593
+79,Pinheiros,São Paulo,SP,Sudeste,-23.567,-46.691
+80,,São Paulo,SP,Sudeste,-23.589,-46.635
+81,Centro,São Paulo,SP,Sudeste,-23.5505,-46.6333
+82,Itaim Bibi,São Paulo,SP,Sudeste,-23.584,-46.677
+83,Centro,Aracaju,SE,Nordeste,-10.9472,-37.0731
+84,Zona Sul,Aracaju,SE,Nordeste,-10.914734,-37.100647
+85,Zona Norte,Aracaju,SE,Nordeste,-10.918258,-37.086369
+86,Centro,Palmas,TO,Norte,-10.184,-48.3336
+87,Zona Sul,Palmas,TO,Norte,-10.164893,-48.333968
+88,Zona Norte,Palmas,TO,Norte,-10.209374,-48.332487
+89,Centro,Foz do Iguaçu,PR,Sul,-25.5163,-54.5854
+90,Zona Turística,Foz do Iguaçu,PR,Sul,-25.550471,-54.610729
+91,Centro,Paraty,RJ,Sudeste,-23.2178,-44.7131
+92,Centro Histórico,Paraty,RJ,Sudeste,-23.229756,-44.689652
+93,Centro,Armação dos Búzios,RJ,Sudeste,-22.7469,-41.8819
+94,Orla,Armação dos Búzios,RJ,Sudeste,-22.782102,-41.855822
+95,Centro,Angra dos Reis,RJ,Sudeste,-23.0067,-44.3181
+96,Orla,Angra dos Reis,RJ,Sudeste,-22.972333,-44.34838
+97,Centro,Petrópolis,RJ,Sudeste,-22.5112,-43.1779
+98,Zona Turística,Petrópolis,RJ,Sudeste,-22.496258,-43.170244
+99,Centro,Arraial do Cabo,RJ,Sudeste,-22.9661,-42.0278
+100,Orla,Arraial do Cabo,RJ,Sudeste,-22.979189,-42.044018
+101,Centro,Cabo Frio,RJ,Sudeste,-22.8894,-42.0286
+102,Orla,Cabo Frio,RJ,Sudeste,-22.875128,-42.020011
+103,Centro,Itatiaia,RJ,Sudeste,-22.497,-44.5636
+104,Zona Turística,Itatiaia,RJ,Sudeste,-22.521584,-44.599252
+105,Centro,Nova Friburgo,RJ,Sudeste,-22.2819,-42.5311
+106,Zona Turística,Nova Friburgo,RJ,Sudeste,-22.289978,-42.524326
+107,Centro,Ilhabela,SP,Sudeste,,
+108,Orla,Ilhabela,SP,Sudeste,-23.7609,-45.375387
+109,Centro,Campos do Jordão,SP,Sudeste,-22.7394,-45.5911
+110,Zona Turística,Campos do Jordão,SP,Sudeste,-22.758126,-45.605667
+111,Centro,Santos,SP,Sudeste,-23.9608,-46.3336
+112,Orla,Santos,SP,Sudeste,-23.928658,-46.336884
+113,Centro,Ubatuba,SP,Sudeste,-23.4339,-45.0711
+114,Orla,Ubatuba,SP,Sudeste,-23.401723,-45.031452
+115,Centro,Guarujá,SP,Sudeste,-23.9931,-46.2564
+116,Orla,Guarujá,SP,Sudeste,-24.02874,-46.294525
+117,Centro,São Sebastião,SP,Sudeste,-23.7608,-45.4096
+118,Orla,São Sebastião,SP,Sudeste,-23.758284,-45.383931
+119,Centro,Bonito,MS,Centro-Oeste,-21.1261,-56.4836
+120,Zona Turística,Bonito,MS,Centro-Oeste,-21.109262,-56.486322
+121,Centro,Corumbá,MS,Centro-Oeste,-19.0078,-57.651
+122,,Corumbá,MS,Centro-Oeste,-19.035859,-57.62026
+123,Centro,Gramado,RS,Sul,-29.3788,-50.8742
+124,Zona Turística,Gramado,RS,Sul,-29.368418,-50.847894
+125,Centro,Canela,RS,Sul,-29.3656,-50.8119
+126,Zona Turística,Canela,RS,Sul,-29.339561,-50.819916
+127,Centro,Bento Gonçalves,RS,Sul,-29.1661,-51.5197
+128,Zona Turística,Bento Gonçalves,RS,Sul,-29.178116,-51.555783
+129,,Balneário Camboriú,SC,Sul,-26.9906,-48.6348
+130,Orla,Balneário Camboriú,SC,Sul,-27.0235,-48.607218
+131,Centro,Bombinhas,SC,Sul,-27.1386,-48.4811
+132,Orla,Bombinhas,SC,Sul,-27.15557,-48.456209
+133,Centro,Penha,SC,Sul,-26.7694,-48.6458
+134,Orla,Penha,SC,Sul,-26.736387,-48.611204
+135,Centro,Garopaba,SC,Sul,-28.0239,-48.6197
+136,Orla,Garopaba,SC,Sul,-28.029712,-48.616209
+137,Centro,Itajaí,SC,Sul,-26.9078,-48.6619
+138,Orla,Itajaí,SC,Sul,-26.876144,-48.681628
+139,Centro,Porto Seguro,BA,Nordeste,-16.4435,-39.0643
+140,Orla,Porto Seguro,BA,Nordeste,-16.45657,-39.074973
+141,Centro,Cairu,BA,Nordeste,-13.379,-38.917
+142,Orla,Cairu,BA,Nordeste,-13.358305,-38.954802
+143,Centro,Lençóis,BA,Nordeste,-12.5636,-41.39
+144,Zona Turística,Lençóis,BA,Nordeste,-12.53619,-41.386411
+145,Centro,Ilhéus,BA,Nordeste,-14.7889,-39.0494
+146,Orla,Ilhéus,BA,Nordeste,-14.792132,-39.064816
+147,Centro,Prado,BA,Nordeste,-17.3411,-39.2247
+148,Orla,Prado,BA,Nordeste,-17.353534,-39.243941
+149,Centro,Caravelas,BA,Nordeste,-17.7125,-39.2481
+150,Orla,Caravelas,BA,Nordeste,-17.69856,-39.288007
+151,Centro,Ipojuca,PE,Nordeste,-8.5081,-35.0017
+152,Orla,Ipojuca,PE,Nordeste,-8.498156,-35.016373
+153,Centro,Fernando de Noronha,PE,Nordeste,-3.8549,-32.4239
+154,Orla,Fernando de Noronha,PE,Nordeste,-3.842943,-32.46025
+155,Centro,Olinda,PE,Nordeste,-8.0089,-34.8553
+156,Orla,Olinda,PE,Nordeste,-7.995449,-34.817863
+157,Centro,Gravatá,PE,Nordeste,-8.2011,-35.5647
+158,Zona Turística,Gravatá,PE,Nordeste,-8.216752,-35.552182
+159,Centro,Jijoca de Jericoacoara,CE,Nordeste,-2.7956,-40.5139
+160,Orla,Jijoca de Jericoacoara,CE,Nordeste,-2.832613,-40.485585
+161,Centro,Aracati,CE,Nordeste,-4.5583,-37.7681
+162,Orla,Aracati,CE,Nordeste,-4.568477,-37.728762
+163,Centro,Caucaia,CE,Nordeste,-3.7361,-38.6531
+164,Orla,Caucaia,CE,Nordeste,-3.749627,-38.664735
+165,Centro,Tibau do Sul,RN,Nordeste,,
+166,Orla,Tibau do Sul,RN,Nordeste,-6.256759,-35.076271
+167,Centro,São Miguel dos Milagres,AL,Nordeste,-9.2606,-35.3736
+168,Orla,São Miguel dos Milagres,AL,Nordeste,-9.2516,-35.394832
+169,Centro,Maragogi,AL,Nordeste,-9.0122,-35.2225
+170,Orla,Maragogi,AL,Nordeste,-9.049963,-35.222631
+171,Centro,Barreirinhas,MA,Nordeste,-2.7436,-42.8231
+172,Zona Turística,Barreirinhas,MA,Nordeste,-2.745485,-42.785306
+173,Centro,Chapada dos Guimarães,MT,Centro-Oeste,-15.4603,-55.7497
+174,Zona Turística,Chapada dos Guimarães,MT,Centro-Oeste,-15.484188,-55.740734
+175,Centro,Pirenópolis,GO,Centro-Oeste,-15.8514,-48.9569
+176,Centro Histórico,Pirenópolis,GO,Centro-Oeste,-15.812324,-48.963698
+177,Centro,Alto Paraíso de Goiás,GO,Centro-Oeste,-14.1311,-47.5106
+178,Zona Turística,Alto Paraíso de Goiás,GO,Centro-Oeste,-14.098121,-47.53881
+179,Centro,Caldas Novas,GO,Centro-Oeste,-17.744,-48.6249
+180,Zona Turística,Caldas Novas,GO,Centro-Oeste,-17.729164,-48.599068
+181,Centro,Ouro Preto,MG,Sudeste,-20.3856,-43.5036
+182,Centro Histórico,Ouro Preto,MG,Sudeste,-20.406509,-43.510089
+183,Centro,Tiradentes,MG,Sudeste,,-44.1747
+184,Centro Histórico,Tiradentes,MG,Sudeste,-21.10787,-44.204026
+185,Centro,Diamantina,MG,Sudeste,-18.2494,-43.6003
+186,Centro Histórico,Diamantina,MG,Sudeste,-18.237417,-43.583957
+187,Centro,Capitólio,MG,Sudeste,-20.6153,-46.0467
+188,Zona Turística,Capitólio,MG,Sudeste,-20.638614,-46.045491
+189,Centro,Mateiros,TO,Norte,-10.5668,-46.6753
+190,Zona Turística,Mateiros,TO,Norte,-10.541401,-46.689541
+191,Centro,Santarém,PA,Norte,-2.4431,-54.7083
+192,Zona Turística,Santarém,PA,Norte,-2.443893,-54.717013
+193,Centro,Parintins,AM,Norte,-2.6283,-56.7358
+194,Zona Turística,Parintins,AM,Norte,-2.664199,-56.751856
+195,Centro,Paranaguá,PR,Sul,-25.516,-48.5097
+196,Zona Turística,Paranaguá,PR,Sul,-25.55414,-48.521571
+197,Centro,Morretes,PR,Sul,-25.4778,-48.8347
+198,Centro Histórico,Morretes,PR,Sul,-25.505947,-48.851671
+199,Centro,Blumenau,SC,Sul,-26.9194,-49.0661
+200,Zona Turística,Blumenau,SC,Sul,-26.89577,-49.10487
+201,Centro,Joinville,SC,Sul,-26.3045,-48.8487
+202,Zona Turística,Joinville,SC,Sul,-26.266736,-48.814977
+203,Centro,Campinas,SP,Sudeste,-22.9099,-47.0626
+204,,Campinas,SP,Sudeste,-22.894645,-47.09146
+205,Centro,Ribeirão Preto,SP,Sudeste,,
+206,Zona Turística,Ribeirão Preto,SP,Sudeste,-21.205197,-47.789416
+207,Centro,Sorocaba,SP,Sudeste,-23.5015,-47.4526
+208,Zona Turística,Sorocaba,SP,Sudeste,-23.492051,-47.417392
+209,Centro,Barretos,SP,Sudeste,-20.5573,-48.5678
+210,Zona Turística,Barretos,SP,Sudeste,-20.589626,-48.603671
+211,Centro,Uberlândia,MG,Sudeste,-18.9186,-48.2772
+212,Zona Turística,Uberlândia,MG,Sudeste,-18.89842,-48.239061
+213,Centro,Juiz de Fora,MG,Sudeste,-21.7642,-43.3503
+214,Zona Turística,Juiz de Fora,MG,Sudeste,-21.791872,-43.381359
+215,Centro,Londrina,PR,Sul,-23.3045,-51.1696
+216,Zona Turística,Londrina,PR,Sul,-23.282452,-51.193274
+217,Centro,Maringá,PR,Sul,-23.4205,-51.9333
+218,Zona Turística,Maringá,PR,Sul,-23.43128,-51.948191
+219,Centro,Caxias do Sul,RS,Sul,-29.1634,-51.1797
+220,Zona Turística,Caxias do Sul,RS,Sul,-29.145936,-51.179997
+221,Centro,Pelotas,RS,Sul,-31.7654,-52.3376
+222,Zona Turística,Pelotas,RS,Sul,-31.792038,-52.307689
+223,Centro,Feira de Santana,BA,Nordeste,-12.2664,-38.9663
+224,Zona Turística,Feira de Santana,BA,Nordeste,-12.290878,-38.988763
+225,Centro,Vitória da Conquista,BA,Nordeste,-14.8615,-40.8442
+226,Zona Turística,Vitória da Conquista,BA,Nordeste,-14.858389,-40.8597
+227,Centro,Caruaru,PE,Nordeste,-8.276,-35.9819
+228,Zona Turística,Caruaru,PE,Nordeste,-8.237328,-35.970785
+229,Centro,Campina Grande,PB,Nordeste,-7.2307,-35.8817
+230,Zona Turística,Campina Grande,PB,Nordeste,-7.225372,-35.845127
+231,Centro,Mossoró,RN,Nordeste,-5.1878,
+232,Zona Turística,Mossoró,RN,Nordeste,-5.192968,-37.334011
+233,Centro,Imperatriz,MA,Nordeste,-5.5264,-47.4919
+234,Zona Turística,Imperatriz,MA,Nordeste,-5.513029,-47.456997
+235,Centro,Marabá,PA,Norte,-5.3686,-49.1178
+236,Zona Turística,Marabá,PA,Norte,-5.357707,-49.082508
+237,Centro,Petrolina,PE,Nordeste,-9.3891,-40.5027
+238,Zona Turística,Petrolina,PE,Nordeste,-9.425278,-40.515713
+239,Centro,Juazeiro do Norte,CE,Nordeste,-7.213,-39.3153
+240,Zona Turística,Juazeiro do Norte,CE,Nordeste,-7.180751,-39.344254
+241,Centro,Dourados,MS,Centro-Oeste,-22.2231,-54.812
+242,Zona Turística,Dourados,MS,Centro-Oeste,-22.206991,-54.835651
+243,Centro,Rondonópolis,MT,Centro-Oeste,-16.4673,-54.6372
+244,Zona Turística,Rondonópolis,MT,Centro-Oeste,-16.466785,-54.639883
+245,Centro,Anápolis,GO,Centro-Oeste,-16.3281,-48.9534
+246,Zona Turística,Anápolis,GO,Centro-Oeste,-16.319298,-48.984097
+247,Centro,Ji-Paraná,RO,Norte,-10.8853,-61.9517
+248,Zona Turística,Ji-Paraná,RO,Norte,-10.862907,-61.965988
+249,Centro,Cruzeiro do Sul,AC,Norte,-7.631,-72.6703
+250,Zona Turística,Cruzeiro do Sul,AC,Norte,-7.660743,-72.700746

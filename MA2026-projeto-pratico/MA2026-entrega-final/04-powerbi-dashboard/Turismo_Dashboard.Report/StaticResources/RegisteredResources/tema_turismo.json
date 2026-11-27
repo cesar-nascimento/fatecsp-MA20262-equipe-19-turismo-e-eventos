@@ -1,0 +1,60 @@
+{
+  "name": "Turismo Fatec SP",
+  "dataColors": [
+    "#B20000",
+    "#2F6DB5",
+    "#C8962E",
+    "#5B3A29",
+    "#6E8B3D",
+    "#7F7F7F",
+    "#E07B39",
+    "#3B3B3B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#B20000",
+  "good": "#2E7D32",
+  "neutral": "#F9A825",
+  "bad": "#B20000",
+  "maximum": "#2E7D32",
+  "center": "#F9A825",
+  "minimum": "#B20000",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#B20000"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#252423"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#252423"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#252423"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAF7F2"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

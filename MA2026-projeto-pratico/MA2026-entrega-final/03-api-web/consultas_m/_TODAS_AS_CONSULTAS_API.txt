@@ -1,0 +1,193 @@
+//==================== pEsperaSegundos ====================
+// pEsperaSegundos -- pausa entre uma cidade e outra na chamada da Open-Meteo.
+// Motivo: o plano gratuito conta 1 chamada a cada 2 semanas de dados por local. 731 dias = ~52 chamadas por cidade.
+// Limites: 600/min, 5.000/hora, 10.000/dia. Com 40 s de pausa: ~78 chamadas/min e ~4.700/hora (dentro do limite).
+40 meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = true]
+
+//==================== pMaxCidades ====================
+// pMaxCidades -- quantas cidades buscar na API. Use 2 para testar (gasta ~104 chamadas) e 108 para a carga final.
+2 meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = true]
+
+//==================== dCidade ====================
+// dCidade -- uma linha por cidade (108), com a média das coordenadas dos destinos/bairros dela.
+// É a lista que alimenta a API de clima. Carregar como "Somente conexão".
+let
+    Fonte = dDestino,
+    Validos = Table.SelectRows(Fonte, each [cidade] <> null and [estado] <> null),
+    Agrupada = Table.Group(Validos, {"cidade", "estado"},
+        {{"latitude",  each List.Average(List.RemoveNulls([latitude])),  type nullable number},
+         {"longitude", each List.Average(List.RemoveNulls([longitude])), type nullable number},
+         {"qtd_destinos", each Table.RowCount(_), Int64.Type}}),
+    ComChave = Table.AddColumn(Agrupada, "ChaveCidade", each [cidade] & "|" & [estado], type text)
+in
+    ComChave
+
+//==================== fnClima ====================
+// fnClima(lat, lon, cidade, estado) -- chama a API Open-Meteo (histórico, sem chave) e devolve
+// uma tabela Data x TempMax x TempMin x Precipitação para a cidade, no período de pDataInicio a pDataFim.
+// Se a chamada falhar, devolve tabela vazia com o mesmo formato (a consulta Conf_Clima mostra quais cidades ficaram sem dados).
+(lat as number, lon as number, cidade as text, estado as text) as table =>
+let
+    Esquema = type table [data = date, cidade = text, estado = text, TempMax = nullable number, TempMin = nullable number, Precipitacao = nullable number],
+    Vazio = #table(Esquema, {}),
+    Url = "https://archive-api.open-meteo.com/v1/archive",
+    Resposta = try Json.Document(Web.Contents(Url, [Query = [
+                    latitude   = Number.ToText(lat, "0.0000", "en-US"),
+                    longitude  = Number.ToText(lon, "0.0000", "en-US"),
+                    start_date = Date.ToText(pDataInicio, [Format = "yyyy-MM-dd"]),
+                    end_date   = Date.ToText(pDataFim,    [Format = "yyyy-MM-dd"]),
+                    daily      = "temperature_2m_max,temperature_2m_min,precipitation_sum",
+                    timezone   = "America/Sao_Paulo"]])),
+    Resultado =
+        if Resposta[HasError] then Vazio
+        else
+            let
+                D = Resposta[Value][daily],
+                Tab = Table.FromColumns({D[time], D[temperature_2m_max], D[temperature_2m_min], D[precipitation_sum]},
+                                        {"data", "TempMax", "TempMin", "Precipitacao"}),
+                Tipada = Table.TransformColumnTypes(Tab, {{"data", type date}, {"TempMax", type number},
+                                                          {"TempMin", type number}, {"Precipitacao", type number}}, "en-US"),
+                ComCidade = Table.AddColumn(Tipada, "cidade", each cidade, type text),
+                ComEstado = Table.AddColumn(ComCidade, "estado", each estado, type text),
+                Ordenada = Table.SelectColumns(ComEstado, {"data", "cidade", "estado", "TempMax", "TempMin", "Precipitacao"})
+            in
+                Ordenada
+in
+    Resultado
+
+//==================== dClima ====================
+// dClima -- clima diário (2024-2025) de cada cidade: 108 cidades x 731 dias = 78.948 linhas.
+// CARREGAR UMA VEZ SÓ, numa aba (tabela "dClima"), e depois desligar a atualização automática (veja o README):
+// cada carga completa gasta ~5.600 das 10.000 chamadas diárias gratuitas da Open-Meteo.
+// Antes: Arquivo > Opções e configurações > Opções de consulta > Segurança de Dados > "Ignorar os níveis de Privacidade".
+let
+    Cidades = Table.Buffer(Table.FirstN(
+                  Table.SelectRows(dCidade, each [latitude] <> null and [longitude] <> null), pMaxCidades)),
+    // Function.InvokeAfter espera pEsperaSegundos antes de cada chamada, para não estourar o limite por minuto/hora
+    Chamadas = Table.AddColumn(Cidades, "Clima", each
+                  let lat = [latitude], lon = [longitude], cid = [cidade], uf = [estado] in
+                  Function.InvokeAfter(() => fnClima(lat, lon, cid, uf), #duration(0, 0, 0, pEsperaSegundos))),
+    Expandida = Table.ExpandTableColumn(Table.SelectColumns(Chamadas, {"Clima"}), "Clima",
+                    {"data", "cidade", "estado", "TempMax", "TempMin", "Precipitacao"}),
+    // Faixas térmicas da Seção 5.1 do Projeto Modelo (temperatura máxima do dia)
+    FaixaTermica = Table.AddColumn(Expandida, "FaixaTermica", each
+        if [TempMax] = null then "5-Sem dado"
+        else if [TempMax] < 22 then "1-Fresco"
+        else if [TempMax] < 26 then "2-Ameno"
+        else if [TempMax] < 30 then "3-Quente"
+        else "4-Muito quente", type text),
+    Chuva = Table.AddColumn(FaixaTermica, "CondicaoChuva", each
+        if [Precipitacao] = null then "5-Sem dado"
+        else if [Precipitacao] = 0 then "1-Sem chuva"
+        else if [Precipitacao] < 5 then "2-Chuva fraca"
+        else if [Precipitacao] < 20 then "3-Chuva moderada"
+        else "4-Chuva forte", type text),
+    // Chave de ligação com fOcupacao: cidade|UF|aaaa-mm-dd
+    ChaveClima = Table.AddColumn(Chuva, "ChaveClima", each
+        [cidade] & "|" & [estado] & "|" & Date.ToText([data], [Format = "yyyy-MM-dd"]), type text),
+    SemDuplicata = Table.Distinct(ChaveClima, {"ChaveClima"}),
+    Tipos = Table.TransformColumnTypes(SemDuplicata, {{"data", type date}, {"TempMax", type number},
+                {"TempMin", type number}, {"Precipitacao", type number}})
+in
+    Tipos
+
+//==================== tb_dClima ====================
+// tb_dClima -- lê a tabela "dClima" JÁ CARREGADA na aba (não chama a API de novo).
+// Use esta consulta como fonte de Conf_Clima e exp_clima_sql.
+let
+    Fonte = Excel.CurrentWorkbook(){[Name = "dClima"]}[Content],
+    Tipos = Table.TransformColumnTypes(Fonte, {{"data", type date}, {"cidade", type text}, {"estado", type text},
+                {"TempMax", type number}, {"TempMin", type number}, {"Precipitacao", type number},
+                {"FaixaTermica", type text}, {"CondicaoChuva", type text}, {"ChaveClima", type text}})
+in
+    Tipos
+
+//==================== dMunicipioIBGE ====================
+// dMunicipioIBGE -- todos os municípios do Brasil pela API de Localidades do IBGE (sem chave).
+// Devolve codigo_ibge, municipio, uf. Em alguns municípios a microrregião vem nula; nesse caso a UF é lida da região imediata.
+let
+    Fonte = Json.Document(Web.Contents("https://servicodados.ibge.gov.br/api/v1/localidades/municipios")),
+    Tabela = Table.FromList(Fonte, Splitter.SplitByNothing(), {"R"}),
+    Campos = Table.AddColumn(Tabela, "Reg", each
+        [codigo_ibge = [R][id],
+         municipio = [R][nome],
+         uf = try [R][microrregiao][mesorregiao][UF][sigla]
+              otherwise try [R][#"regiao-imediata"][#"regiao-intermediaria"][UF][sigla]
+              otherwise null]),
+    Expandida = Table.ExpandRecordColumn(Table.SelectColumns(Campos, {"Reg"}), "Reg", {"codigo_ibge", "municipio", "uf"}),
+    Tipos = Table.TransformColumnTypes(Expandida, {{"codigo_ibge", Int64.Type}, {"municipio", type text}, {"uf", type text}})
+in
+    Tipos
+
+//==================== dCidadeIBGE ====================
+// dCidadeIBGE -- dCidade + código IBGE. Padroniza o município (ignora acento, caixa e hífen) e confere com a UF.
+// A coluna Situacao mostra "Encontrado" ou "Não encontrado no IBGE" (nada é descartado).
+let
+    Ibge = Table.AddColumn(dMunicipioIBGE, "ChaveIbge", each fnChave([municipio]) & "|" & [uf], type text),
+    IbgeUnico = Table.Distinct(Ibge, {"ChaveIbge"}),
+    Cidades = Table.AddColumn(dCidade, "ChaveIbge", each fnChave([cidade]) & "|" & [estado], type text),
+    Juncao = Table.NestedJoin(Cidades, {"ChaveIbge"}, IbgeUnico, {"ChaveIbge"}, "IBGE", JoinKind.LeftOuter),
+    Expandida = Table.ExpandTableColumn(Juncao, "IBGE", {"codigo_ibge", "municipio"}, {"codigo_ibge", "municipio_ibge"}),
+    Situacao = Table.AddColumn(Expandida, "Situacao", each if [codigo_ibge] = null then "Não encontrado no IBGE" else "Encontrado", type text),
+    Final = Table.RemoveColumns(Situacao, {"ChaveIbge"})
+in
+    Final
+
+//==================== Conf_Clima ====================
+// Conf_Clima -- conferência da API de clima (lê a aba dClima, não chama a API). Esperado: 108 cidades, 731 dias cada, Status OK.
+let
+    PorCidade = Table.Group(tb_dClima, {"cidade", "estado"},
+        {{"Dias", each Table.RowCount(_), Int64.Type},
+         {"SemTemperatura", each List.Count(List.Select([TempMax], each _ = null)), Int64.Type}}),
+    Cidades = Table.SelectRows(dCidade, each [latitude] <> null and [longitude] <> null),
+    // cidades sem linha em tb_dClima aparecem como "SEM CLIMA (API falhou)"
+    Juncao = Table.NestedJoin(Cidades, {"cidade", "estado"}, PorCidade, {"cidade", "estado"}, "C", JoinKind.LeftOuter),
+    Expandida = Table.ExpandTableColumn(Juncao, "C", {"Dias", "SemTemperatura"}),
+    Resultado = Table.AddColumn(Table.SelectColumns(Expandida, {"cidade", "estado", "Dias", "SemTemperatura"}), "Status", each
+        if [Dias] = null then "SEM CLIMA (API falhou)"
+        else if [Dias] <> Duration.Days(pDataFim - pDataInicio) + 1 then "Incompleto"
+        else "OK", type text)
+in
+    Resultado
+
+//==================== lst_FeriadosAPI ====================
+// lst_FeriadosAPI (opcional) -- feriados nacionais pela BrasilAPI, 2024 e 2025. Serve para conferir dCalendario[flag_feriado].
+let
+    Anos = {Date.Year(pDataInicio) .. Date.Year(pDataFim)},
+    Chamadas = List.Transform(Anos, (a) =>
+        Json.Document(Web.Contents("https://brasilapi.com.br/api/feriados/v1/" & Number.ToText(a)))),
+    Todos = List.Combine(Chamadas),
+    Tabela = Table.FromRecords(Todos),
+    Tipos = Table.TransformColumnTypes(Tabela, {{"date", type date}, {"name", type text}, {"type", type text}}, "en-US")
+in
+    Tipos
+
+//==================== Conf_Feriados ====================
+// Conf_Feriados (opcional) -- compara os dias marcados como feriado em dCalendario com os da BrasilAPI.
+let
+    NoCalendario = Table.SelectRows(dCalendario, each [flag_feriado] = true),
+    DatasCal = List.Buffer(NoCalendario[data]),
+    DatasApi = List.Buffer(lst_FeriadosAPI[date]),
+    Resumo = #table(type table [Indicador = text, Valor = Int64.Type], {
+        {"Feriados marcados em dCalendario", List.Count(List.Distinct(DatasCal))},
+        {"Feriados nacionais na BrasilAPI", List.Count(List.Distinct(DatasApi))},
+        {"Marcados em dCalendario e fora da API", List.Count(List.Difference(List.Distinct(DatasCal), DatasApi))},
+        {"Na API e não marcados em dCalendario", List.Count(List.Difference(List.Distinct(DatasApi), DatasCal))}})
+in
+    Resumo
+
+//==================== exp_clima_sql ====================
+// exp_clima_sql -- dClima em texto puro (data ISO, ponto decimal) para exportar em CSV e carregar no SQLite.
+// Carregar como tabela numa aba "exp_clima_sql" e salvar essa aba como CSV (veja sql_clima/README_sql_clima.md).
+let
+    Fonte = tb_dClima,   // lê a aba, não chama a API
+    Num = (x as nullable number) as text => if x = null then "" else Number.ToText(x, "0.0", "en-US"),
+    Saida = Table.FromRecords(Table.TransformRows(Fonte, (r) =>
+        [data = Date.ToText(r[data], [Format = "yyyy-MM-dd"]),
+         cidade = r[cidade], estado = r[estado],
+         temp_max = Num(r[TempMax]), temp_min = Num(r[TempMin]), precipitacao = Num(r[Precipitacao]),
+         faixa_termica = r[FaixaTermica], condicao_chuva = r[CondicaoChuva]]),
+        type table [data = text, cidade = text, estado = text, temp_max = text, temp_min = text, precipitacao = text, faixa_termica = text, condicao_chuva = text])
+in
+    Saida
+

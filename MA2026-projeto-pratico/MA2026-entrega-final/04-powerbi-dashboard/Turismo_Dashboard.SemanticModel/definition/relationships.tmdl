@@ -1,0 +1,36 @@
+relationship 82692458-f612-5c9e-8a76-d7d8cc05aff4
+	fromColumn: fato_ocupacao.hospedagem_sk
+	toColumn: dim_hospedagem.hospedagem_sk
+
+relationship 8586163d-6e98-55f0-8fbb-1bcffc665596
+	fromColumn: fato_ocupacao.destino_sk
+	toColumn: dim_destino.destino_sk
+
+relationship f9c18003-4c0b-5b50-90cd-353b7c971620
+	fromColumn: fato_ocupacao.data
+	toColumn: dim_tempo.data
+
+relationship 8b98b7c7-051d-5964-b31b-d746adf35538
+	fromColumn: fato_evento.evento_sk
+	toColumn: dim_evento.evento_sk
+
+relationship 7dbd331e-c64f-59ae-9599-e5a84981a52a
+	fromColumn: fato_evento.destino_sk
+	toColumn: dim_destino.destino_sk
+
+relationship f28ab11c-01ab-5074-88d8-d952783e9448
+	fromColumn: fato_evento.data
+	toColumn: dim_tempo.data
+
+relationship 980dff44-4d88-5200-9a32-c4bdb86c24e1
+	fromColumn: fato_avaliacao.hospedagem_sk
+	toColumn: dim_hospedagem.hospedagem_sk
+
+relationship cc65d082-b2c6-517c-bbd3-b9e0fccb7a62
+	fromColumn: fato_avaliacao.destino_sk
+	toColumn: dim_destino.destino_sk
+
+relationship f2c5ea15-bf2e-51d8-bc47-79868dda5745
+	fromColumn: fato_avaliacao.data
+	toColumn: dim_tempo.data
+

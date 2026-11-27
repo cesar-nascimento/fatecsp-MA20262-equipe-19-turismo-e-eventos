@@ -1,0 +1,66 @@
+table dim_hospedagem
+	lineageTag: c95d74db-9ee2-562f-b2ad-8b27b8866d5c
+
+	column hospedagem_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d200f1af-b1d3-5ff3-8359-6b50ac7381da
+		summarizeBy: none
+		sourceColumn: hospedagem_sk
+
+		annotation SummarizationSetBy = User
+
+	column hospedagem
+		dataType: string
+		lineageTag: 229e8528-1aba-58f4-8be8-7275e399abe9
+		summarizeBy: none
+		sourceColumn: hospedagem
+
+		annotation SummarizationSetBy = User
+
+	column tipo_acomodacao
+		dataType: string
+		lineageTag: f38d6250-29ea-5957-a8bc-bebfaf99f0c7
+		summarizeBy: none
+		sourceColumn: tipo_acomodacao
+
+		annotation SummarizationSetBy = User
+
+	column capacidade_uhs
+		dataType: int64
+		formatString: 0
+		lineageTag: e86a5fde-263e-5878-93fe-1dea8946f34e
+		summarizeBy: none
+		sourceColumn: capacidade_uhs
+
+		annotation SummarizationSetBy = User
+
+	column capacidade_leitos
+		dataType: int64
+		formatString: 0
+		lineageTag: 65b2586a-aea7-5f76-b84c-cad93964335a
+		summarizeBy: none
+		sourceColumn: capacidade_leitos
+
+		annotation SummarizationSetBy = User
+
+	partition dim_hospedagem = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query(pConexaoODBC,
+				        "SELECT hospedagem_sk, hospedagem, tipo_acomodacao, capacidade_uhs,
+				                capacidade_leitos
+				         FROM dim_hospedagem"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {
+				        {"hospedagem_sk", Int64.Type},
+				        {"hospedagem", type text},
+				        {"tipo_acomodacao", type text},
+				        {"capacidade_uhs", Int64.Type},
+				        {"capacidade_leitos", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

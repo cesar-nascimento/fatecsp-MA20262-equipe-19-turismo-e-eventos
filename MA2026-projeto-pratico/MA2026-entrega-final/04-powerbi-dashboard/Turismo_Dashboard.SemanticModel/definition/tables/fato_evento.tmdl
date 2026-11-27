@@ -1,0 +1,73 @@
+table fato_evento
+	lineageTag: edb87958-7584-5e8d-a0f6-b52dd282e5bf
+
+	column id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9c7e6737-849a-51e5-860c-c8a032f92d25
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 60a4c142-dbdd-5037-81f6-376c4e4b411c
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column destino_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 86e36259-c179-5ab8-a9c7-86fcd04a52c6
+		summarizeBy: none
+		sourceColumn: destino_sk
+
+		annotation SummarizationSetBy = User
+
+	column evento_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9d50a773-ed39-5e66-a84a-5ff123e41543
+		summarizeBy: none
+		sourceColumn: evento_sk
+
+		annotation SummarizationSetBy = User
+
+	column publico
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0e60a7d7-430c-5852-8367-fb4cf680da87
+		summarizeBy: none
+		sourceColumn: publico
+
+		annotation SummarizationSetBy = User
+
+	partition fato_evento = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query(pConexaoODBC,
+				        "SELECT id, data, destino_sk, evento_sk, publico
+				         FROM fato_evento"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {
+				        {"id", Int64.Type},
+				        {"data", type date},
+				        {"destino_sk", Int64.Type},
+				        {"evento_sk", Int64.Type},
+				        {"publico", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,163 @@
+// Todas as consultas do Turismo_Dashboard, na ordem dos grupos do Power Query.
+// Grupos: 01_Parametros (pConexaoODBC), 02_Dimensoes, 03_Fatos, 04_Medidas, 99_Diagnostico (tst_Conexao).
+
+// ===== pConexaoODBC =====
+// pConexaoODBC -- única linha do arquivo que diz ONDE estão os dados.
+// Com DSN:   "dsn=turismo"  (DSN de usuário criada no ODBC de 64 bits)
+// Sem DSN:   "Driver={SQLite3 ODBC Driver};Database=C:\caminho\02-bancodedados-sql\turismo.db;"
+"dsn=turismo" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+// ===== tst_Conexao =====
+// tst_Conexao -- diagnóstico da conexão (NÃO carregar no modelo)
+// Mostra a versão do SQLite e quantas linhas cada view devolve.
+let
+    Fonte = Odbc.Query(pConexaoODBC,
+        "SELECT sqlite_version()                      AS versao,
+                (SELECT COUNT(*) FROM dim_destino)    AS dim_destino,
+                (SELECT COUNT(*) FROM dim_hospedagem) AS dim_hospedagem,
+                (SELECT COUNT(*) FROM dim_evento)     AS dim_evento,
+                (SELECT COUNT(*) FROM dim_tempo)      AS dim_tempo,
+                (SELECT COUNT(*) FROM fato_ocupacao)  AS fato_ocupacao,
+                (SELECT COUNT(*) FROM fato_evento)    AS fato_evento,
+                (SELECT COUNT(*) FROM fato_avaliacao) AS fato_avaliacao")
+in
+    Fonte
+
+// ===== dim_destino =====
+// dim_destino -- view dim_destino do banco (= dDestino da Etapa 3, com a região de uf)
+let
+    Fonte = Odbc.Query(pConexaoODBC,
+        "SELECT destino_sk, destino, cidade_uf, bairro, cidade, uf, regiao,
+                latitude, longitude
+         FROM dim_destino"),
+    Tipos = Table.TransformColumnTypes(Fonte, {
+        {"destino_sk", Int64.Type},
+        {"destino", type text},
+        {"cidade_uf", type text},
+        {"bairro", type text},
+        {"cidade", type text},
+        {"uf", type text},
+        {"regiao", type text},
+        {"latitude", type number},
+        {"longitude", type number}}, "en-US")
+in
+    Tipos
+
+// ===== dim_hospedagem =====
+// dim_hospedagem -- view dim_hospedagem do banco (= dHospedagem da Etapa 3)
+let
+    Fonte = Odbc.Query(pConexaoODBC,
+        "SELECT hospedagem_sk, hospedagem, tipo_acomodacao, capacidade_uhs,
+                capacidade_leitos
+         FROM dim_hospedagem"),
+    Tipos = Table.TransformColumnTypes(Fonte, {
+        {"hospedagem_sk", Int64.Type},
+        {"hospedagem", type text},
+        {"tipo_acomodacao", type text},
+        {"capacidade_uhs", Int64.Type},
+        {"capacidade_leitos", Int64.Type}}, "en-US")
+in
+    Tipos
+
+// ===== dim_evento =====
+// dim_evento -- view dim_evento do banco (= dEvento da Etapa 3)
+let
+    Fonte = Odbc.Query(pConexaoODBC,
+        "SELECT evento_sk, evento, porte, ordem_porte
+         FROM dim_evento"),
+    Tipos = Table.TransformColumnTypes(Fonte, {
+        {"evento_sk", Int64.Type},
+        {"evento", type text},
+        {"porte", type text},
+        {"ordem_porte", Int64.Type}}, "en-US")
+in
+    Tipos
+
+// ===== dim_tempo =====
+// dim_tempo -- view dim_tempo do banco (= dCalendario da Etapa 3)
+let
+    Fonte = Odbc.Query(pConexaoODBC,
+        "SELECT data, ano, trimestre, mes, nome_mes, ano_mes, mes_inicio, dia,
+                dia_semana, nome_dia, fim_de_semana, feriado, estacao, tipo_dia
+         FROM dim_tempo"),
+    Tipos = Table.TransformColumnTypes(Fonte, {
+        {"data", type date},
+        {"ano", Int64.Type},
+        {"trimestre", type text},
+        {"mes", Int64.Type},
+        {"nome_mes", type text},
+        {"ano_mes", type text},
+        {"mes_inicio", type date},
+        {"dia", Int64.Type},
+        {"dia_semana", Int64.Type},
+        {"nome_dia", type text},
+        {"fim_de_semana", type text},
+        {"feriado", type text},
+        {"estacao", type text},
+        {"tipo_dia", type text}}, "en-US")
+in
+    Tipos
+
+// ===== fato_ocupacao =====
+// fato_ocupacao -- view fato_ocupacao do banco (= fOcupacao da Etapa 3)
+// Grão: uma hospedagem em um dia. Nenhuma regra de limpeza aqui:
+// taxa_ocupacao, situacao_evento e porte_evento_dia já vêm da view.
+let
+    Fonte = Odbc.Query(pConexaoODBC,
+        "SELECT id, data, destino_sk, hospedagem_sk, quartos_disponiveis,
+                quartos_ocupados, hospedes_checkin, taxa_ocupacao,
+                situacao_evento, porte_evento_dia, ordem_porte_dia
+         FROM fato_ocupacao"),
+    Tipos = Table.TransformColumnTypes(Fonte, {
+        {"id", Int64.Type},
+        {"data", type date},
+        {"destino_sk", Int64.Type},
+        {"hospedagem_sk", Int64.Type},
+        {"quartos_disponiveis", Int64.Type},
+        {"quartos_ocupados", Int64.Type},
+        {"hospedes_checkin", Int64.Type},
+        {"taxa_ocupacao", type number},
+        {"situacao_evento", type text},
+        {"porte_evento_dia", type text},
+        {"ordem_porte_dia", Int64.Type}}, "en-US")
+in
+    Tipos
+
+// ===== fato_evento =====
+// fato_evento -- view fato_evento do banco (= fEventos da Etapa 3)
+// Grão: um evento em um dia.
+let
+    Fonte = Odbc.Query(pConexaoODBC,
+        "SELECT id, data, destino_sk, evento_sk, publico
+         FROM fato_evento"),
+    Tipos = Table.TransformColumnTypes(Fonte, {
+        {"id", Int64.Type},
+        {"data", type date},
+        {"destino_sk", Int64.Type},
+        {"evento_sk", Int64.Type},
+        {"publico", Int64.Type}}, "en-US")
+in
+    Tipos
+
+// ===== fato_avaliacao =====
+// fato_avaliacao -- view fato_avaliacao do banco (= fAvaliacoes da Etapa 3)
+// Grão: uma avaliação. A nota chega com ponto decimal: cultura en-US.
+let
+    Fonte = Odbc.Query(pConexaoODBC,
+        "SELECT id, data, destino_sk, hospedagem_sk, nota
+         FROM fato_avaliacao"),
+    Tipos = Table.TransformColumnTypes(Fonte, {
+        {"id", Int64.Type},
+        {"data", type date},
+        {"destino_sk", Int64.Type},
+        {"hospedagem_sk", Int64.Type},
+        {"nota", type number}}, "en-US")
+in
+    Tipos
+
+// ===== _Medidas =====
+// _Medidas -- tabela vazia que só guarda as medidas (equivale a Inserir dados sem digitar nada)
+let
+    Fonte = #table(type table [Coluna1 = text], {})
+in
+    Fonte

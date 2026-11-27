@@ -1,0 +1,158 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4d3e64e2385153608776",
+  "position": {
+    "x": 12,
+    "y": 400,
+    "z": 2000,
+    "height": 200,
+    "width": 900,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_tempo"
+                    }
+                  },
+                  "Property": "ano"
+                }
+              },
+              "queryRef": "dim_tempo.ano",
+              "nativeQueryRef": "ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Registros de Ocupação"
+                }
+              },
+              "queryRef": "_Medidas.Registros de Ocupação",
+              "nativeQueryRef": "Registros de Ocupação"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Quartos Disponíveis"
+                }
+              },
+              "queryRef": "_Medidas.Quartos Disponíveis",
+              "nativeQueryRef": "Quartos Disponíveis"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Quartos Ocupados"
+                }
+              },
+              "queryRef": "_Medidas.Quartos Ocupados",
+              "nativeQueryRef": "Quartos Ocupados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa de Ocupação %"
+                }
+              },
+              "queryRef": "_Medidas.Taxa de Ocupação %",
+              "nativeQueryRef": "Taxa de Ocupação %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Hóspedes em Check-in"
+                }
+              },
+              "queryRef": "_Medidas.Hóspedes em Check-in",
+              "nativeQueryRef": "Hóspedes em Check-in"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Público Total"
+                }
+              },
+              "queryRef": "_Medidas.Público Total",
+              "nativeQueryRef": "Público Total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Qtd Avaliações"
+                }
+              },
+              "queryRef": "_Medidas.Qtd Avaliações",
+              "nativeQueryRef": "Qtd Avaliações"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Os totais por ano batem com a K4 do banco?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

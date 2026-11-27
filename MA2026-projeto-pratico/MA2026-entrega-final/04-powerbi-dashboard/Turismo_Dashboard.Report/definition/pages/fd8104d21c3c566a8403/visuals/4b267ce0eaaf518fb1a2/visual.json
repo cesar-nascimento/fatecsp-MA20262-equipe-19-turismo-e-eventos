@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4b267ce0eaaf518fb1a2",
+  "position": {
+    "x": 12,
+    "y": 170,
+    "z": 2000,
+    "height": 270,
+    "width": 620,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_hospedagem"
+                    }
+                  },
+                  "Property": "tipo_acomodacao"
+                }
+              },
+              "queryRef": "dim_hospedagem.tipo_acomodacao",
+              "nativeQueryRef": "tipo_acomodacao",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Registros de Ocupação"
+                }
+              },
+              "queryRef": "_Medidas.Registros de Ocupação",
+              "nativeQueryRef": "Registros de Ocupação"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Check-ins por Quarto"
+                }
+              },
+              "queryRef": "_Medidas.Check-ins por Quarto",
+              "nativeQueryRef": "Check-ins por Quarto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa de Ocupação %"
+                }
+              },
+              "queryRef": "_Medidas.Taxa de Ocupação %",
+              "nativeQueryRef": "Taxa de Ocupação %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Que tipo de hospedagem enche mais neste destino?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

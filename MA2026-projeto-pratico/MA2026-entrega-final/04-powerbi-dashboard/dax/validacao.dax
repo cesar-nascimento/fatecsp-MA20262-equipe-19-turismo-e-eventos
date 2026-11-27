@@ -1,0 +1,175 @@
+// =============================================================
+// validacao.dax -- execute UMA consulta por vez na Exibição de Consulta DAX
+// (selecione o bloco e use Executar ou F5). Compare com
+// 02-bancodedados-sql/evidencias/ (k4, k4b, k5, c1 a c6).
+// Cada consulta é a "tradução" de uma consulta SQL para DAX, sobre o modelo
+// do Power BI: se bater, o painel (que usa as mesmas medidas) está certo.
+// =============================================================
+
+// V-K4) Totais por ano (= K4 do banco)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_tempo[ano],
+    "registros_ocupacao", [Registros de Ocupação],
+    "quartos_disponiveis", [Quartos Disponíveis],
+    "quartos_ocupados", [Quartos Ocupados],
+    "taxa_ocupacao_pct", ROUND ( 100 * [Taxa de Ocupação %], 2 ),
+    "hospedes_checkin", [Hóspedes em Check-in],
+    "publico_eventos", [Público Total],
+    "avaliacoes", [Qtd Avaliações]
+)
+ORDER BY dim_tempo[ano]
+
+// V-K4b) 2025 mês a mês (= K4b do banco e aba Validacao da Etapa 3)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_tempo[mes], dim_tempo[nome_mes],
+    TREATAS ( { 2025 }, dim_tempo[ano] ),
+    "quartos_disponiveis", [Quartos Disponíveis],
+    "quartos_ocupados", [Quartos Ocupados],
+    "publico_eventos", [Público Total]
+)
+ORDER BY dim_tempo[mes]
+
+// V-K5) KPIs da base inteira (= K5 do banco)
+EVALUATE
+ROW (
+    "taxa_ocupacao_pct",        ROUND ( 100 * [Taxa de Ocupação %], 2 ),
+    "checkins_por_quarto",      ROUND ( [Check-ins por Quarto], 3 ),
+    "nota_media_valida",        ROUND ( [Nota Média Válida], 2 ),
+    "taxa_com_evento_pct",      ROUND ( 100 * [Taxa c/ Evento %], 1 ),
+    "taxa_sem_evento_pct",      ROUND ( 100 * [Taxa s/ Evento %], 1 ),
+    "ganho_evento_pp",          ROUND ( [Ganho por Evento (p.p.)], 1 ),
+    "publico_medio_realizacao", ROUND ( [Público Médio por Realização], 0 )
+)
+
+// V-C1) Ranking dos 10 destinos por quartos ocupados (= C1); desempate pelo nome
+EVALUATE
+TOPN (
+    10,
+    SUMMARIZECOLUMNS (
+        dim_destino[cidade_uf], dim_destino[regiao],
+        "hospedagens", [Hospedagens Ativas],
+        "quartos_ocupados", [Quartos Ocupados],
+        "quartos_disponiveis", [Quartos Disponíveis],
+        "taxa_ocupacao_pct", ROUND ( 100 * [Taxa de Ocupação %], 1 )
+    ),
+    [quartos_ocupados], DESC,
+    dim_destino[cidade_uf], ASC
+)
+ORDER BY [quartos_ocupados] DESC, dim_destino[cidade_uf]
+
+// V-C2) Taxa por região e mês versus a taxa histórica da região (= C2)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_destino[regiao], dim_tempo[ano_mes],
+    "taxa_pct", ROUND ( 100 * [Taxa de Ocupação %], 1 ),
+    "taxa_historica_pct", ROUND ( 100 * [Taxa Histórica], 1 ),
+    "indice_vs_historico", ROUND ( 100 * [Índice vs Histórico], 1 )
+)
+ORDER BY dim_destino[regiao], dim_tempo[ano_mes]
+
+// V-C3) Check-ins por quarto e taxa por tipo de acomodação e tipo de dia (= C3)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_hospedagem[tipo_acomodacao], dim_tempo[tipo_dia],
+    "registros", [Registros de Ocupação],
+    "quartos_ocupados", [Quartos Ocupados],
+    "checkins", [Hóspedes em Check-in],
+    "checkins_por_quarto", ROUND ( [Check-ins por Quarto], 3 ),
+    "taxa_ocupacao_pct", ROUND ( 100 * [Taxa de Ocupação %], 1 )
+)
+ORDER BY dim_hospedagem[tipo_acomodacao], dim_tempo[tipo_dia]
+
+// V-C4) Ocupação por porte do evento no dia (= C4)
+EVALUATE
+SUMMARIZECOLUMNS (
+    fato_ocupacao[ordem_porte_dia], fato_ocupacao[porte_evento_dia],
+    "registros", [Registros de Ocupação],
+    "quartos_ocupados", [Quartos Ocupados],
+    "quartos_disponiveis", [Quartos Disponíveis],
+    "taxa_ocupacao_pct", ROUND ( 100 * [Taxa de Ocupação %], 1 )
+)
+ORDER BY fato_ocupacao[ordem_porte_dia]
+
+// V-C5a) Quantos pares cidade x mês ficaram abaixo de 90% da taxa histórica (= linhas da C5)
+EVALUATE
+ROW ( "pares_abaixo_90", [Pares Abaixo de 90%] )
+
+// V-C5b) A lista (= C5), do pior para o melhor
+EVALUATE
+FILTER (
+    SUMMARIZECOLUMNS (
+        dim_destino[cidade_uf], dim_tempo[ano_mes],
+        "taxa_historica_pct", ROUND ( 100 * [Taxa Histórica], 1 ),
+        "taxa_mes_pct", ROUND ( 100 * [Taxa de Ocupação %], 1 ),
+        "indice", [Índice vs Histórico]
+    ),
+    [indice] < 0.9
+)
+ORDER BY [indice], dim_destino[cidade_uf], dim_tempo[ano_mes]
+
+// V-C6) Taxa de ocupação por faixa da nota média válida da hospedagem (= C6)
+EVALUATE
+VAR Hosp =
+    FILTER (
+        ADDCOLUMNS (
+            VALUES ( dim_hospedagem[hospedagem_sk] ),
+            "@nota", [Nota Média Válida],
+            "@ocup", [Quartos Ocupados],
+            "@disp", [Quartos Disponíveis]
+        ),
+        NOT ISBLANK ( [@nota] ) && NOT ISBLANK ( [@disp] )
+    )
+VAR ComFaixa =
+    ADDCOLUMNS (
+        Hosp,
+        "@faixa",
+            SWITCH (
+                TRUE (),
+                [@nota] >= 4.5, "1-Excelente (4,5 a 5,0)",
+                [@nota] >= 4.0, "2-Boa (4,0 a 4,49)",
+                [@nota] >= 3.5, "3-Regular (3,5 a 3,99)",
+                "4-Baixa (< 3,5)"
+            )
+    )
+VAR Grupos =
+    GROUPBY (
+        ComFaixa,
+        [@faixa],
+        "@hospedagens", COUNTX ( CURRENTGROUP (), 1 ),
+        "@soma_nota", SUMX ( CURRENTGROUP (), [@nota] ),
+        "@ocupados", SUMX ( CURRENTGROUP (), [@ocup] ),
+        "@disponiveis", SUMX ( CURRENTGROUP (), [@disp] )
+    )
+RETURN
+    SELECTCOLUMNS (
+        Grupos,
+        "faixa", [@faixa],
+        "hospedagens", [@hospedagens],
+        "nota_media", ROUND ( DIVIDE ( [@soma_nota], [@hospedagens] ), 2 ),
+        "taxa_ocupacao_pct", ROUND ( 100 * DIVIDE ( [@ocupados], [@disponiveis] ), 1 )
+    )
+ORDER BY [faixa]
+
+// V-CONF) Medidas de conferência (todas 0, exceto as contagens de linhas)
+EVALUATE
+ROW (
+    "linhas_ocupacao",          [Conf Linhas fato_ocupacao],
+    "linhas_eventos",           [Conf Linhas fato_evento],
+    "linhas_avaliacoes",        [Conf Linhas fato_avaliacao],
+    "ocup_sem_destino",         [Conf Ocupação sem Destino],
+    "ocup_sem_hospedagem",      [Conf Ocupação sem Hospedagem],
+    "ocup_sem_data",            [Conf Ocupação sem Data],
+    "evento_sem_cadastro",      [Conf Eventos sem Evento],
+    "evento_sem_destino",       [Conf Eventos sem Destino],
+    "evento_sem_data",          [Conf Eventos sem Data],
+    "aval_sem_hospedagem",      [Conf Avaliações sem Hospedagem],
+    "aval_sem_destino",         [Conf Avaliações sem Destino],
+    "aval_sem_data",            [Conf Avaliações sem Data],
+    "pk_duplicada",             [Conf PK Duplicada],
+    "notas_fora_escala",        [Conf Notas Fora da Escala],
+    "taxas_fora_0_1",           [Conf Taxas Fora de 0 a 1],
+    "coordenadas_fora",         [Conf Coordenadas Fora do Brasil],
+    "dif_evento",               [Conf Dif Evento]
+)

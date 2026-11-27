@@ -1,0 +1,17 @@
+-- ===== Coluna calculada em fOcupacao (Power Pivot > fOcupacao > Adicionar coluna) =====
+-- Nome da coluna: ChaveClima   (liga cada registro de ocupação ao clima da cidade no mesmo dia)
+-- Excel em português usa ponto e vírgula entre os argumentos; Power BI/inglês usa vírgula.
+ChaveClima =
+RELATED ( dDestino[cidade] ) & "|" & RELATED ( dDestino[estado] ) & "|"
+    & YEAR ( fOcupacao[data] ) & "-"
+    & RIGHT ( "0" & MONTH ( fOcupacao[data] ), 2 ) & "-"
+    & RIGHT ( "0" & DAY ( fOcupacao[data] ), 2 )
+
+-- Relacionamento a criar: fOcupacao[ChaveClima] (muitos)  ->  dClima[ChaveClima] (um)   direção única
+
+-- ===== Medidas de clima =====
+Temperatura Máx. Média = AVERAGE ( dClima[TempMax] )
+
+Precipitação Média (mm) = AVERAGE ( dClima[Precipitacao] )
+
+-- A medida Taxa Ocupação % está em 04-powerbi-dashboard/medidas_modelo_completas.dax

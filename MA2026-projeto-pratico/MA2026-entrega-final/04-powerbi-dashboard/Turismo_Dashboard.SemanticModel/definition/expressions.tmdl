@@ -1,0 +1,22 @@
+expression pConexaoODBC = "dsn=turismo" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d16309cc-261e-5e46-96d5-8dd7ffddaf9a
+
+	annotation PBI_ResultType = Text
+
+expression tst_Conexao =
+		let
+		    Fonte = Odbc.Query(pConexaoODBC,
+		        "SELECT sqlite_version()                      AS versao,
+		                (SELECT COUNT(*) FROM dim_destino)    AS dim_destino,
+		                (SELECT COUNT(*) FROM dim_hospedagem) AS dim_hospedagem,
+		                (SELECT COUNT(*) FROM dim_evento)     AS dim_evento,
+		                (SELECT COUNT(*) FROM dim_tempo)      AS dim_tempo,
+		                (SELECT COUNT(*) FROM fato_ocupacao)  AS fato_ocupacao,
+		                (SELECT COUNT(*) FROM fato_evento)    AS fato_evento,
+		                (SELECT COUNT(*) FROM fato_avaliacao) AS fato_avaliacao")
+		in
+		    Fonte
+	lineageTag: 5bf6654d-55db-5655-ae50-c5154f37a4d1
+
+	annotation PBI_ResultType = Table
+

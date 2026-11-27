@@ -1,0 +1,345 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e7aefb43116c599bba2d",
+  "position": {
+    "x": 12,
+    "y": 62,
+    "z": 1000,
+    "height": 330,
+    "width": 1256,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Linhas fato_ocupacao"
+                }
+              },
+              "queryRef": "_Medidas.Conf Linhas fato_ocupacao",
+              "nativeQueryRef": "Conf Linhas fato_ocupacao"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Linhas fato_evento"
+                }
+              },
+              "queryRef": "_Medidas.Conf Linhas fato_evento",
+              "nativeQueryRef": "Conf Linhas fato_evento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Linhas fato_avaliacao"
+                }
+              },
+              "queryRef": "_Medidas.Conf Linhas fato_avaliacao",
+              "nativeQueryRef": "Conf Linhas fato_avaliacao"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Ocupação sem Destino"
+                }
+              },
+              "queryRef": "_Medidas.Conf Ocupação sem Destino",
+              "nativeQueryRef": "Conf Ocupação sem Destino"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Ocupação sem Hospedagem"
+                }
+              },
+              "queryRef": "_Medidas.Conf Ocupação sem Hospedagem",
+              "nativeQueryRef": "Conf Ocupação sem Hospedagem"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Ocupação sem Data"
+                }
+              },
+              "queryRef": "_Medidas.Conf Ocupação sem Data",
+              "nativeQueryRef": "Conf Ocupação sem Data"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Eventos sem Evento"
+                }
+              },
+              "queryRef": "_Medidas.Conf Eventos sem Evento",
+              "nativeQueryRef": "Conf Eventos sem Evento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Eventos sem Destino"
+                }
+              },
+              "queryRef": "_Medidas.Conf Eventos sem Destino",
+              "nativeQueryRef": "Conf Eventos sem Destino"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Eventos sem Data"
+                }
+              },
+              "queryRef": "_Medidas.Conf Eventos sem Data",
+              "nativeQueryRef": "Conf Eventos sem Data"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Avaliações sem Hospedagem"
+                }
+              },
+              "queryRef": "_Medidas.Conf Avaliações sem Hospedagem",
+              "nativeQueryRef": "Conf Avaliações sem Hospedagem"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Avaliações sem Destino"
+                }
+              },
+              "queryRef": "_Medidas.Conf Avaliações sem Destino",
+              "nativeQueryRef": "Conf Avaliações sem Destino"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Avaliações sem Data"
+                }
+              },
+              "queryRef": "_Medidas.Conf Avaliações sem Data",
+              "nativeQueryRef": "Conf Avaliações sem Data"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf PK Duplicada"
+                }
+              },
+              "queryRef": "_Medidas.Conf PK Duplicada",
+              "nativeQueryRef": "Conf PK Duplicada"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Notas Fora da Escala"
+                }
+              },
+              "queryRef": "_Medidas.Conf Notas Fora da Escala",
+              "nativeQueryRef": "Conf Notas Fora da Escala"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Taxas Fora de 0 a 1"
+                }
+              },
+              "queryRef": "_Medidas.Conf Taxas Fora de 0 a 1",
+              "nativeQueryRef": "Conf Taxas Fora de 0 a 1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Coordenadas Fora do Brasil"
+                }
+              },
+              "queryRef": "_Medidas.Conf Coordenadas Fora do Brasil",
+              "nativeQueryRef": "Conf Coordenadas Fora do Brasil"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conf Dif Evento"
+                }
+              },
+              "queryRef": "_Medidas.Conf Dif Evento",
+              "nativeQueryRef": "Conf Dif Evento"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'As conferências estão zeradas?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            },
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "6L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    }
+  }
+}

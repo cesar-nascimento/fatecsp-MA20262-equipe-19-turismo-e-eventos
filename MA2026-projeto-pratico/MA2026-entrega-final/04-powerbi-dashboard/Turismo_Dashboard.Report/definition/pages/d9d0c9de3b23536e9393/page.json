@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d9d0c9de3b23536e9393",
+  "displayName": "Visão Executiva",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "edc9a3b765d058cba6a4",
+      "target": "a7844b98340350998567",
+      "type": "NoFilter"
+    },
+    {
+      "source": "94f31785c37e53aca460",
+      "target": "a7844b98340350998567",
+      "type": "DataFilter"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "57840a31680e5d5f92de",
+  "displayName": "Dica Destino",
+  "displayOption": "FitToPage",
+  "height": 240,
+  "width": 320,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b5c214ffdff37ea40e29",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_destino"
+              }
+            },
+            "Property": "cidade_uf"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "0bfa14ce0cb3626e3f9b",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "5f36b347a4ef9f3563e5",
+        "boundFilter": "b5c214ffdff37ea40e29",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_destino"
+              }
+            },
+            "Property": "cidade_uf"
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

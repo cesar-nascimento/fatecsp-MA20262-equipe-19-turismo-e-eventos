@@ -1,0 +1,138 @@
+table fato_ocupacao
+	lineageTag: d46f9829-1db8-54e7-8292-bca4b608ae97
+
+	column id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 309341f5-183e-5282-a012-49999416e878
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: b114445a-fd4e-5e34-9dde-0a73720c5024
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column destino_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8783535b-6bee-50af-a70b-e1eeebad5692
+		summarizeBy: none
+		sourceColumn: destino_sk
+
+		annotation SummarizationSetBy = User
+
+	column hospedagem_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8391f36f-6ce9-5f82-930d-e211cf144698
+		summarizeBy: none
+		sourceColumn: hospedagem_sk
+
+		annotation SummarizationSetBy = User
+
+	column quartos_disponiveis
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6380e0ff-0191-513f-8aac-0dc8f2d802cd
+		summarizeBy: none
+		sourceColumn: quartos_disponiveis
+
+		annotation SummarizationSetBy = User
+
+	column quartos_ocupados
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79d15492-3d5c-50a2-aa79-c5510648fb38
+		summarizeBy: none
+		sourceColumn: quartos_ocupados
+
+		annotation SummarizationSetBy = User
+
+	column hospedes_checkin
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 110a94ec-ebea-5372-807f-c5f44dfe2e9c
+		summarizeBy: none
+		sourceColumn: hospedes_checkin
+
+		annotation SummarizationSetBy = User
+
+	column taxa_ocupacao
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: f2e43b6b-c1a5-5c2f-b869-ac19ea15dd77
+		summarizeBy: none
+		sourceColumn: taxa_ocupacao
+
+		annotation SummarizationSetBy = User
+
+	column situacao_evento
+		dataType: string
+		lineageTag: 0ab8a8e5-311e-513f-83f5-2022e8c6d0a4
+		summarizeBy: none
+		sourceColumn: situacao_evento
+
+		annotation SummarizationSetBy = User
+
+	column porte_evento_dia
+		dataType: string
+		lineageTag: f08600cf-70a2-508d-9a9a-71449c7dc6f5
+		summarizeBy: none
+		sourceColumn: porte_evento_dia
+		sortByColumn: ordem_porte_dia
+
+		annotation SummarizationSetBy = User
+
+	column ordem_porte_dia
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d872d578-2200-53bf-8243-6cdd9fbbe318
+		summarizeBy: none
+		sourceColumn: ordem_porte_dia
+
+		annotation SummarizationSetBy = User
+
+	partition fato_ocupacao = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query(pConexaoODBC,
+				        "SELECT id, data, destino_sk, hospedagem_sk, quartos_disponiveis,
+				                quartos_ocupados, hospedes_checkin, taxa_ocupacao,
+				                situacao_evento, porte_evento_dia, ordem_porte_dia
+				         FROM fato_ocupacao"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {
+				        {"id", Int64.Type},
+				        {"data", type date},
+				        {"destino_sk", Int64.Type},
+				        {"hospedagem_sk", Int64.Type},
+				        {"quartos_disponiveis", Int64.Type},
+				        {"quartos_ocupados", Int64.Type},
+				        {"hospedes_checkin", Int64.Type},
+				        {"taxa_ocupacao", type number},
+				        {"situacao_evento", type text},
+				        {"porte_evento_dia", type text},
+				        {"ordem_porte_dia", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

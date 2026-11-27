@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "fd8104d21c3c566a8403",
+  "displayName": "Detalhe do Destino",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "38951cd7267ad29927e8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_destino"
+              }
+            },
+            "Property": "cidade_uf"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "f4bc5e04737cd9e6458c",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "fd868548494cd0d703c7",
+        "boundFilter": "38951cd7267ad29927e8",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_destino"
+              }
+            },
+            "Property": "cidade_uf"
+          }
+        }
+      }
+    ]
+  }
+}

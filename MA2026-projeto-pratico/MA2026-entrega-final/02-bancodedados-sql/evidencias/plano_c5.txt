@@ -1,0 +1,20 @@
+EXPLAIN QUERY PLAN da consulta C5 (turismo_consultas.sql)
+SQLite 3.53.1
+
+CO-ROUTINE cidades
+SCAN destino
+USE TEMP B-TREE FOR DISTINCT
+MATERIALIZE meses
+SCAN calendario USING COVERING INDEX ix_calendario_mes
+MATERIALIZE hist
+SCAN o
+SEARCH d USING INDEX sqlite_autoindex_destino_1 (destino_sk=?)
+USE TEMP B-TREE FOR GROUP BY
+SCAN c
+SCAN m
+SEARCH h USING AUTOMATIC COVERING INDEX (cidade=? AND uf=?) LEFT-JOIN
+SEARCH d USING INDEX ix_destino_uf (uf=?) LEFT-JOIN
+SEARCH cal USING INDEX ix_calendario_mes (ano_mes=?) LEFT-JOIN
+SEARCH o USING INDEX ix_ocupacao_destino_data (destino_sk=? AND data=?) LEFT-JOIN
+USE TEMP B-TREE FOR GROUP BY
+USE TEMP B-TREE FOR ORDER BY

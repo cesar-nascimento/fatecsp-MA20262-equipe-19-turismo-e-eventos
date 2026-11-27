@@ -1,0 +1,25 @@
+﻿tipo_acomodacao;tipo_dia;registros;quartos_ocupados;checkins;checkins_por_quarto;taxa_ocupacao_pct
+Apart-hotel;Dia útil;5304;377400;304199;0.807;62.2
+Apart-hotel;Feriado;275;20453;16797;0.821;63.6
+Apart-hotel;Fim de semana;2120;134562;108144;0.804;55.0
+Camping;Dia útil;1572;27714;23124;0.834;55.4
+Camping;Feriado;77;1540;1267;0.823;70.0
+Camping;Fim de semana;603;12086;9652;0.799;64.1
+Chalé;Dia útil;1389;11842;9438;0.797;54.2
+Chalé;Feriado;63;725;583;0.804;68.8
+Chalé;Fim de semana;532;5413;4284;0.793;63.1
+Flat;Dia útil;2750;228834;184620;0.807;61.2
+Flat;Feriado;134;10747;8245;0.767;60.7
+Flat;Fim de semana;1090;76792;61222;0.798;51.0
+Hostel;Dia útil;4301;60205;49575;0.824;60.0
+Hostel;Feriado;246;3433;2779;0.809;61.4
+Hostel;Fim de semana;1689;21469;17248;0.804;54.7
+Hotel;Dia útil;16605;1568593;1281713;0.818;60.9
+Hotel;Feriado;850;80889;64813;0.801;61.5
+Hotel;Fim de semana;6428;549605;454687;0.828;54.9
+Pousada;Dia útil;10785;130812;110546;0.846;53.9
+Pousada;Feriado;554;8905;7246;0.815;70.2
+Pousada;Fim de semana;4278;59648;48640;0.816;61.5
+Resort;Dia útil;1750;322440;259471;0.805;55.9
+Resort;Feriado;98;22918;18649;0.814;69.0
+Resort;Fim de semana;669;144918;115406;0.796;64.8

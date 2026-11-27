@@ -1,0 +1,370 @@
+table _Medidas
+	lineageTag: 091b56d6-f90c-5145-add9-1ef521b89032
+
+	measure 'Quartos Disponíveis' = SUM ( fato_ocupacao[quartos_disponiveis] )
+		formatString: #,0
+		displayFolder: 01 Ocupação
+		lineageTag: e758cad5-e5c6-5400-9132-25b3735f3621
+
+	measure 'Quartos Ocupados' = SUM ( fato_ocupacao[quartos_ocupados] )
+		formatString: #,0
+		displayFolder: 01 Ocupação
+		lineageTag: 2826fa17-1123-5975-8fcf-23f7bb00824f
+
+	measure 'Taxa de Ocupação %' = DIVIDE ( [Quartos Ocupados], [Quartos Disponíveis] )
+		formatString: 0.0%
+		displayFolder: 01 Ocupação
+		lineageTag: 89036385-8c58-5163-a91e-cfb6eeb4e9a2
+
+	measure 'Hóspedes em Check-in' = SUM ( fato_ocupacao[hospedes_checkin] )
+		formatString: #,0
+		displayFolder: 01 Ocupação
+		lineageTag: 0ce471a1-777d-554a-a87e-705d3b29ce51
+
+	measure 'Check-ins por Quarto' =
+			DIVIDE (
+			    [Hóspedes em Check-in],
+			    CALCULATE ( [Quartos Ocupados], NOT ISBLANK ( fato_ocupacao[hospedes_checkin] ) )
+			)
+		formatString: 0.000
+		displayFolder: 01 Ocupação
+		lineageTag: 1574e386-033d-54ec-abb2-76caea215b39
+
+	measure 'Registros de Ocupação' = COUNTROWS ( fato_ocupacao )
+		formatString: #,0
+		displayFolder: 01 Ocupação
+		lineageTag: dd643d41-9099-5cd8-89ec-010d0bd3d246
+
+	measure 'Hospedagens Ativas' = DISTINCTCOUNT ( fato_ocupacao[hospedagem_sk] )
+		formatString: #,0
+		displayFolder: 01 Ocupação
+		lineageTag: dcb89cfb-e930-5b43-835b-fe032e656076
+
+	measure 'Qtd Avaliações' = COUNTROWS ( fato_avaliacao )
+		formatString: #,0
+		displayFolder: 02 Avaliações
+		lineageTag: 6596f124-6a77-5335-aea7-bd9700c0adb3
+
+	measure 'Nota Média' = AVERAGE ( fato_avaliacao[nota] )
+		formatString: 0.00
+		displayFolder: 02 Avaliações
+		lineageTag: 879f60b9-f9a5-5c90-ac22-3f7a562b2f3a
+
+	measure 'Nota Média Válida' = CALCULATE ( AVERAGE ( fato_avaliacao[nota] ), fato_avaliacao[nota] > 0 )
+		formatString: 0.00
+		displayFolder: 02 Avaliações
+		lineageTag: 12c679e7-8766-5dc8-aec5-e7bea5279ed3
+
+	measure 'Notas Zero' = CALCULATE ( COUNTROWS ( fato_avaliacao ), fato_avaliacao[nota] = 0 ) + 0
+		formatString: #,0
+		displayFolder: 02 Avaliações
+		lineageTag: c638fae0-d148-5156-b63a-aab34b1c7971
+
+	measure 'Taxa Histórica' = CALCULATE ( [Taxa de Ocupação %], REMOVEFILTERS ( dim_tempo ) )
+		formatString: 0.0%
+		displayFolder: 03 Referência histórica
+		lineageTag: ce34921b-cac1-5b1e-82a6-b949dd08ced9
+
+	measure 'Índice vs Histórico' = DIVIDE ( [Taxa de Ocupação %], [Taxa Histórica] )
+		formatString: 0.0%
+		displayFolder: 03 Referência histórica
+		lineageTag: c7cdaf47-7108-5056-94db-6aff96c57600
+
+	measure 'Cor Índice' =
+			VAR i = [Índice vs Histórico]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( i ), "#BDBDBD",
+			        i >= 1,        "#2E7D32",
+			        i >= 0.9,      "#F9A825",
+			                       "#B20000"
+			    )
+		displayFolder: 03 Referência histórica
+		lineageTag: ae947032-c9ee-5f95-a149-83ec7138acab
+
+	measure 'Pares Abaixo de 90%' =
+			COUNTROWS (
+			    FILTER (
+			        SUMMARIZE ( fato_ocupacao, dim_destino[cidade_uf], dim_tempo[ano_mes] ),
+			        [Índice vs Histórico] < 0.9
+			    )
+			) + 0
+		formatString: #,0
+		displayFolder: 03 Referência histórica
+		lineageTag: b621beee-1d10-5a45-9374-f7b98589df9b
+
+	measure 'Taxa Ano Anterior' = CALCULATE ( [Taxa de Ocupação %], SAMEPERIODLASTYEAR ( dim_tempo[data] ) )
+		formatString: 0.0%
+		displayFolder: 04 Tempo
+		lineageTag: 87966922-b614-59a9-8c5e-9a26c44a30a4
+
+	measure 'Var. vs Ano Anterior (p.p.)' =
+			VAR Atual = [Taxa de Ocupação %]
+			VAR Anterior = [Taxa Ano Anterior]
+			RETURN
+			    IF ( NOT ISBLANK ( Atual ) && NOT ISBLANK ( Anterior ), ( Atual - Anterior ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 04 Tempo
+		lineageTag: c484b772-4ed9-5a9e-87ef-cc842b040ad9
+
+	measure 'Ocupados Mês Anterior' = CALCULATE ( [Quartos Ocupados], DATEADD ( dim_tempo[data], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 04 Tempo
+		lineageTag: 225d07b9-2a0e-5f34-a3fd-d8e20e6b4c5c
+
+	measure 'Cresc. Ocupados MoM %' =
+			VAR Atual = [Quartos Ocupados]
+			VAR Anterior = [Ocupados Mês Anterior]
+			RETURN
+			    IF ( NOT ISBLANK ( Atual ), DIVIDE ( Atual - Anterior, Anterior ) )
+		formatString: 0.0%
+		displayFolder: 04 Tempo
+		lineageTag: ac911caf-e0f0-5042-b053-c855a600671a
+
+	measure 'Ocupados Acumulado Ano' = TOTALYTD ( [Quartos Ocupados], dim_tempo[data] )
+		formatString: #,0
+		displayFolder: 04 Tempo
+		lineageTag: 7a149c87-3469-5e20-8145-f4ca3d9cf6e3
+
+	measure 'Participação % Ocupados' =
+			DIVIDE (
+			    [Quartos Ocupados],
+			    CALCULATE ( [Quartos Ocupados], ALLSELECTED ( dim_destino ), ALLSELECTED ( dim_hospedagem ) )
+			)
+		formatString: 0.0%
+		displayFolder: 05 Destinos e hospedagens
+		lineageTag: d5817c0a-1c2c-5fc1-841c-1ea80c06d566
+
+	measure 'Ranking Destino' =
+			IF (
+			    ISINSCOPE ( dim_destino[cidade_uf] ),
+			    RANKX ( ALLSELECTED ( dim_destino[cidade_uf] ), [Quartos Ocupados], , DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 05 Destinos e hospedagens
+		lineageTag: 9118ff5d-0d7f-55cb-a29e-fa39ed7f41f0
+
+	measure 'Ocupados Top 10' = IF ( ISINSCOPE ( dim_destino[cidade_uf] ) && [Ranking Destino] <= 10, [Quartos Ocupados] )
+		formatString: #,0
+		displayFolder: 05 Destinos e hospedagens
+		lineageTag: d483984c-c35c-5cba-ba9e-47e393b32fce
+
+	measure 'Cor Região' =
+			SWITCH (
+			    SELECTEDVALUE ( dim_destino[regiao] ),
+			    "Norte",        "#6E8B3D",
+			    "Nordeste",     "#C8962E",
+			    "Centro-Oeste", "#5B3A29",
+			    "Sudeste",      "#B20000",
+			    "Sul",          "#2F6DB5",
+			                    "#7F7F7F"
+			)
+		displayFolder: 05 Destinos e hospedagens
+		lineageTag: 955cf6a1-e6ed-58b2-a8c5-1274d822996b
+
+	measure 'Latitude Média' = AVERAGE ( dim_destino[latitude] )
+		formatString: 0.0000
+		displayFolder: 05 Destinos e hospedagens
+		lineageTag: 941be9a2-1abd-5aaa-a8af-fa85d2565fa6
+
+	measure 'Longitude Média' = AVERAGE ( dim_destino[longitude] )
+		formatString: 0.0000
+		displayFolder: 05 Destinos e hospedagens
+		lineageTag: 8f8750a2-b2a9-5c6a-98ed-d91b9e12bec8
+
+	measure 'Público Total' = SUM ( fato_evento[publico] )
+		formatString: #,0
+		displayFolder: 06 Eventos
+		lineageTag: 369e17c4-4513-5127-bba0-c287ed18d73c
+
+	measure 'Realizações de Eventos' = COUNTROWS ( fato_evento )
+		formatString: #,0
+		displayFolder: 06 Eventos
+		lineageTag: 5e60cc58-198b-51c3-bc10-4be7facbb6a9
+
+	measure 'Eventos Distintos' = DISTINCTCOUNT ( fato_evento[evento_sk] )
+		formatString: #,0
+		displayFolder: 06 Eventos
+		lineageTag: 306cea89-76e3-5469-b7ee-c9fff7771745
+
+	measure 'Público Médio por Realização' = DIVIDE ( [Público Total], [Realizações de Eventos] )
+		formatString: #,0
+		displayFolder: 06 Eventos
+		lineageTag: fa741afb-8e9a-5410-8c75-fa2d05424d50
+
+	measure 'Taxa c/ Evento %' = CALCULATE ( [Taxa de Ocupação %], fato_ocupacao[situacao_evento] = "Com evento" )
+		formatString: 0.0%
+		displayFolder: 06 Eventos
+		lineageTag: eb3d529b-abb5-514e-942c-38618dc9109d
+
+	measure 'Taxa s/ Evento %' = CALCULATE ( [Taxa de Ocupação %], fato_ocupacao[situacao_evento] = "Sem evento" )
+		formatString: 0.0%
+		displayFolder: 06 Eventos
+		lineageTag: a9b9e0bf-b157-5948-beeb-529c070a2f46
+
+	measure 'Ganho por Evento (p.p.)' =
+			VAR ComEvento = [Taxa c/ Evento %]
+			VAR SemEvento = [Taxa s/ Evento %]
+			RETURN
+			    IF ( NOT ISBLANK ( ComEvento ) && NOT ISBLANK ( SemEvento ), ( ComEvento - SemEvento ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 06 Eventos
+		lineageTag: 835ea2da-8fa2-5438-b01f-a1e07e19ffff
+
+	measure 'Taxa nos Dias do Evento' =
+			VAR Pares =
+			    SUMMARIZE ( fato_evento, fato_evento[destino_sk], fato_evento[data] )
+			RETURN
+			    CALCULATE (
+			        [Taxa de Ocupação %],
+			        TREATAS ( Pares, fato_ocupacao[destino_sk], fato_ocupacao[data] )
+			    )
+		formatString: 0.0%
+		displayFolder: 06 Eventos
+		lineageTag: 0ae82690-9b6f-51e7-9186-b499d00edc3b
+
+	measure 'Título Executiva' =
+			"Como está a ocupação? – "
+			    & SELECTEDVALUE ( dim_destino[regiao], "todas as regiões" )
+		displayFolder: 07 Rótulos
+		lineageTag: 40e7cb2c-1a2e-5886-b2d6-af86f19476f4
+
+	measure 'Título Destino' = "Destino: " & SELECTEDVALUE ( dim_destino[cidade_uf], "vários destinos" )
+		displayFolder: 07 Rótulos
+		lineageTag: 85056475-0a40-5946-9f3e-077fce8a3fdf
+
+	measure 'Período Selecionado' =
+			VAR Ini = CALCULATE ( MIN ( fato_ocupacao[data] ) )
+			VAR Fim = CALCULATE ( MAX ( fato_ocupacao[data] ) )
+			RETURN
+			    IF (
+			        ISBLANK ( Ini ),
+			        "Sem registros no período",
+			        "Registros de " & FORMAT ( Ini, "dd/MM/yyyy" ) & " a " & FORMAT ( Fim, "dd/MM/yyyy" )
+			    )
+		displayFolder: 07 Rótulos
+		lineageTag: 091835cf-930d-59b0-9f52-d994c508cbab
+
+	measure 'Conf Linhas fato_ocupacao' = COUNTROWS ( fato_ocupacao )
+		formatString: #,0
+		displayFolder: 99 Conferência
+		lineageTag: ba51b5fa-588e-5efa-8425-ed4525451bb0
+
+	measure 'Conf Linhas fato_evento' = COUNTROWS ( fato_evento )
+		formatString: #,0
+		displayFolder: 99 Conferência
+		lineageTag: 55d5a3da-c8da-59f0-96d8-2a85f3fbae8d
+
+	measure 'Conf Linhas fato_avaliacao' = COUNTROWS ( fato_avaliacao )
+		formatString: #,0
+		displayFolder: 99 Conferência
+		lineageTag: 72e927ea-e259-56f8-b53a-7a5a0eaaedb7
+
+	measure 'Conf Ocupação sem Destino' = COUNTROWS ( FILTER ( fato_ocupacao, ISBLANK ( RELATED ( dim_destino[cidade] ) ) ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 275d2c35-703f-590a-ad97-0b2e1daea928
+
+	measure 'Conf Ocupação sem Hospedagem' = COUNTROWS ( FILTER ( fato_ocupacao, ISBLANK ( RELATED ( dim_hospedagem[hospedagem] ) ) ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 1c44316b-b522-518e-b9fc-be7d7ce05385
+
+	measure 'Conf Ocupação sem Data' = COUNTROWS ( FILTER ( fato_ocupacao, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 2dddbbdc-3a5e-58eb-9d24-4b5cd8934d76
+
+	measure 'Conf Eventos sem Evento' = COUNTROWS ( FILTER ( fato_evento, ISBLANK ( RELATED ( dim_evento[evento] ) ) ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 6ebaef64-486e-5c45-8126-757376829b12
+
+	measure 'Conf Eventos sem Destino' = COUNTROWS ( FILTER ( fato_evento, ISBLANK ( RELATED ( dim_destino[cidade] ) ) ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 4741747d-11fe-5b29-9d0d-e4d4285ee690
+
+	measure 'Conf Eventos sem Data' = COUNTROWS ( FILTER ( fato_evento, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 2fd5d02a-7d35-56a8-bc69-d26053d6b1e7
+
+	measure 'Conf Avaliações sem Hospedagem' = COUNTROWS ( FILTER ( fato_avaliacao, ISBLANK ( RELATED ( dim_hospedagem[hospedagem] ) ) ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 9929542e-16c2-52c0-96bb-f58f9cff425d
+
+	measure 'Conf Avaliações sem Destino' = COUNTROWS ( FILTER ( fato_avaliacao, ISBLANK ( RELATED ( dim_destino[cidade] ) ) ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 101ad4f7-845c-5213-ab63-92a395692ecd
+
+	measure 'Conf Avaliações sem Data' = COUNTROWS ( FILTER ( fato_avaliacao, ISBLANK ( RELATED ( dim_tempo[mes] ) ) ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 994c713a-5c57-5405-90ce-66c4814ecd58
+
+	measure 'Conf PK Duplicada' =
+			( COUNTROWS ( dim_destino ) - DISTINCTCOUNT ( dim_destino[destino_sk] ) )
+			+ ( COUNTROWS ( dim_hospedagem ) - DISTINCTCOUNT ( dim_hospedagem[hospedagem_sk] ) )
+			+ ( COUNTROWS ( dim_evento ) - DISTINCTCOUNT ( dim_evento[evento_sk] ) )
+			+ ( COUNTROWS ( dim_tempo ) - DISTINCTCOUNT ( dim_tempo[data] ) )
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 2078d2fa-a643-57a4-9e25-a170b4ab557b
+
+	measure 'Conf Notas Fora da Escala' = COUNTROWS ( FILTER ( fato_avaliacao, fato_avaliacao[nota] < 0 || fato_avaliacao[nota] > 5 ) ) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: caf06709-ed0c-52dd-8b81-510f0498b49e
+
+	measure 'Conf Taxas Fora de 0 a 1' =
+			COUNTROWS (
+			    FILTER ( fato_ocupacao, fato_ocupacao[taxa_ocupacao] < 0 || fato_ocupacao[taxa_ocupacao] > 1 )
+			) + 0
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 47d80089-ac7c-5ac8-b379-90367d655c6b
+
+	measure 'Conf Coordenadas Fora do Brasil' = ```
+			
+			        COUNTROWS (
+			            FILTER (
+			                dim_destino,
+			                NOT ISBLANK ( dim_destino[latitude] )
+			                    && NOT ISBLANK ( dim_destino[longitude] )
+			                    && ( dim_destino[latitude] < -34 || dim_destino[latitude] > 6
+			                         || dim_destino[longitude] < -74 || dim_destino[longitude] > -28 )
+			            )
+			        ) + 0
+			```
+		formatString: 0
+		displayFolder: 99 Conferência
+		lineageTag: 03707ce8-1a29-504f-bee7-7ece0fe2bba8
+
+	measure 'Conf Dif Evento' = ROUND ( [Taxa nos Dias do Evento] - [Taxa c/ Evento %], 6 ) + 0
+		formatString: 0.000000
+		displayFolder: 99 Conferência
+		lineageTag: 2842c601-11c1-58d2-8363-511cba4a2c82
+
+	column Coluna1
+		dataType: string
+		isHidden
+		lineageTag: 7f05e0cb-12d5-52fb-a913-98a04d1b6682
+		summarizeBy: none
+		sourceColumn: Coluna1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [Coluna1 = text], {})
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
